@@ -1,0 +1,16 @@
+{
+  "hero": {
+    "eyebrow": "PORTFOLIO · FRONTEND DEVELOPER",
+    "title": "Building thoughtful digital experiences.",
+    "description": "Frontend Developer with Backend skills. I design interfaces, build web applications and care about implementation quality."
+  },
+  "projects": {
+    "label": "PROJECT",
+    "placeholder": "The project case study will be added in a later development stage."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The address may have changed or the page may no longer exist.",
+    "backHome": "Back to home"
+  }
+}

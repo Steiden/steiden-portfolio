@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Tailwind dark: utilities follow the class applied by next-themes. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f5f7fa;
+  --surface: #ffffff;
+  --foreground: #151a23;
+  --muted: #687386;
+  --border: #e2e7ef;
+  --accent: #356df3;
+  --accent-soft: #e8efff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #101318;
+  --surface: #171c24;
+  --foreground: #edf1f7;
+  --muted: #929dad;
+  --border: #29313d;
+  --accent: #6d9aff;
+  --accent-soft: #1b2b49;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
