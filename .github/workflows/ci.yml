@@ -48,6 +48,7 @@ jobs:
           fi
 
       - name: Apply Prettier formatting
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: pnpm format
 
       # The initial scaffold is formatted once and the result is committed.
@@ -70,6 +71,9 @@ jobs:
 
       - name: Type-check
         run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test --passWithNoTests
 
       - name: Build
         run: pnpm build
