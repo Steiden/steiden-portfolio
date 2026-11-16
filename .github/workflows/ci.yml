@@ -73,3 +73,50 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Smoke test production routes
+        run: |
+          pnpm start > /tmp/portfolio-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          node --input-type=module <<'NODE'
+          const baseUrl = "http://localhost:3000";
+
+          // Wait for the production server to accept connections.
+          let ready = false;
+          for (let attempt = 0; attempt < 30; attempt += 1) {
+            try {
+              await fetch(baseUrl);
+              ready = true;
+              break;
+            } catch {
+              await new Promise((resolve) => setTimeout(resolve, 1000));
+            }
+          }
+
+          if (!ready) {
+            throw new Error("Next.js production server did not start");
+          }
+
+          // The locale-less URL should redirect to a localized route.
+          const rootResponse = await fetch(baseUrl, { redirect: "manual" });
+          if (![307, 308].includes(rootResponse.status)) {
+            throw new Error(`Expected / to redirect, received ${rootResponse.status}`);
+          }
+
+          // Both localized home pages must render successfully.
+          for (const locale of ["ru", "en"]) {
+            const response = await fetch(`${baseUrl}/${locale}`);
+            if (!response.ok) {
+              throw new Error(`/${locale} returned ${response.status}`);
+            }
+
+            const html = await response.text();
+            if (!html.includes(`<html lang="${locale}"`)) {
+              throw new Error(`/${locale} rendered an unexpected document language`);
+            }
+          }
+
+          console.log("Production smoke tests passed: /, /ru, /en");
+          NODE
