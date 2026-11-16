@@ -67,4 +67,4 @@ Deploy the repository to Vercel. Configure `NEXT_PUBLIC_SITE_URL` with the produ
 
 ## Current scope
 
-This is the initial architecture foundation. Project content, full design system, theme and language controls, detailed project pages, tests and CI workflows will be implemented in subsequent approved iterations.
+This is the initial architecture foundation. Project content, the full design system, theme and language controls, detailed project pages, and automated test cases will be implemented in subsequent approved iterations. GitHub Actions already validates formatting, linting, TypeScript, the production build, and localized production routes.
