@@ -1,0 +1,5 @@
+# Generated dependency lockfile
+pnpm-lock.yaml
+
+# Keep workflow formatting independent from Prettier
+.github/workflows/**
