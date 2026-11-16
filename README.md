@@ -20,16 +20,16 @@ Open [http://localhost:3000](http://localhost:3000). The root route redirects to
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `pnpm dev` | Start development server |
-| `pnpm build` | Create production build |
-| `pnpm start` | Start production server |
-| `pnpm lint` | Run ESLint |
-| `pnpm typecheck` | Run TypeScript checks |
-| `pnpm format` | Format files with Prettier |
-| `pnpm test` | Run Vitest |
-| `pnpm test:e2e` | Run Playwright |
+| Command          | Description                |
+| ---------------- | -------------------------- |
+| `pnpm dev`       | Start development server   |
+| `pnpm build`     | Create production build    |
+| `pnpm start`     | Start production server    |
+| `pnpm lint`      | Run ESLint                 |
+| `pnpm typecheck` | Run TypeScript checks      |
+| `pnpm format`    | Format files with Prettier |
+| `pnpm test`      | Run Vitest                 |
+| `pnpm test:e2e`  | Run Playwright             |
 
 ## Architecture
 

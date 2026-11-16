@@ -16,9 +16,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-24">
-      <p className="font-mono text-sm text-accent">{t("label")}</p>
+      <p className="text-accent font-mono text-sm">{t("label")}</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight">{slug}</h1>
-      <p className="mt-4 max-w-xl text-muted">{t("placeholder")}</p>
+      <p className="text-muted mt-4 max-w-xl">{t("placeholder")}</p>
     </main>
   );
 }
