@@ -40,6 +40,7 @@ export default async function HomePage({ params }: HomePageProps) {
           title={hero("title")}
           description={hero("description")}
           projectsButton={hero("projectsButton")}
+          scrollLabel={hero("scrollLabel")}
           contactButton={hero("contactButton")}
           technologiesLabel={hero("technologiesLabel")}
           technologies={hero.raw("technologies") as string[]}
