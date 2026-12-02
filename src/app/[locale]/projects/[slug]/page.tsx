@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Github, Image as ImageIcon } from "lucide-reac
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects, type Project } from "@/entities/project";
+import { ScrollReveal } from "@/shared/ui/scroll-reveal";
 import { Link } from "@/shared/config/i18n/navigation";
 import type { Locale } from "@/shared/config/i18n/routing";
 import { SiteFooter } from "@/widgets/site-footer";
@@ -123,7 +124,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           <div className="mt-14 space-y-12">
             {project.details?.map((section, index) => (
-              <section key={section.title} className="motion-section grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10">
+              <ScrollReveal key={section.title} delay={index * 0.06}>
+              <section className="grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10">
                 <p className="font-mono text-xs tabular-nums tracking-[0.14em] text-accent">
                   0{index + 1} / {detailCount.toString().padStart(2, "0")}
                 </p>
@@ -142,6 +144,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   ) : null}
                 </div>
               </section>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -174,11 +177,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </article>
       </main>
-      <SiteFooter
-        copyright={footer("copyright")}
-        credit={footer("credit")}
-        socialLabel={footer("socialLabel")}
-      />
+      <ScrollReveal>
+        <SiteFooter
+          copyright={footer("copyright")}
+          credit={footer("credit")}
+          socialLabel={footer("socialLabel")}
+        />
+      </ScrollReveal>
     </>
   );
 }
