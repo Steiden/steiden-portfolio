@@ -133,13 +133,17 @@ export function SiteHeader() {
               onClick={() => setIsLanguageOpen((isOpen) => !isOpen)}
               aria-label={t("changeLanguage")}
               aria-expanded={isLanguageOpen}
+              aria-controls="language-options"
               className="text-muted hover:bg-accent-soft hover:text-accent inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm transition-all duration-200 focus-visible:bg-accent-soft"
             >
               <Globe2 size={16} aria-hidden="true" />
               <span>{locale.toUpperCase()}</span>
             </button>
             {isLanguageOpen && (
-              <div className="border-border bg-surface absolute top-full right-0 mt-2 min-w-24 origin-top-right animate-dropdown rounded-xl border p-1 shadow-xl">
+              <div id="language-options"
+                role="group"
+                aria-label={t("changeLanguage")}
+                className="border-border bg-surface absolute top-full right-0 mt-2 min-w-24 origin-top-right animate-dropdown rounded-xl border p-1 shadow-xl">
                 {locales.map((item) => (
                   <button
                     key={item.code}
@@ -158,7 +162,8 @@ export function SiteHeader() {
             type="button"
             onClick={toggleTheme}
             aria-label={t("toggleTheme")}
-            className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-all duration-200 focus-visible:bg-accent-soft"
+            aria-pressed={activeTheme === "dark"}
+            className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full transition-all duration-200 focus-visible:bg-accent-soft"
           >
             <span key={activeTheme} className="theme-icon-enter">
               {activeTheme === "dark" ? (
@@ -170,7 +175,7 @@ export function SiteHeader() {
           </button>
           <a
             href="#contact"
-            className="bg-accent-button text-on-accent hover:bg-accent-button-hover ml-2 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(89,79,219,0.16)] focus-visible:outline-offset-4"
+            className="bg-accent-button text-on-accent hover:bg-accent-button-hover ml-2 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-all duration-200 button-sheen hover:shadow-[0_8px_24px_rgba(89,79,219,0.22)] focus-visible:outline-offset-4"
           >
             {t("contactButton")}
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -182,7 +187,7 @@ export function SiteHeader() {
           onClick={() => setIsMobileOpen((isOpen) => !isOpen)}
           aria-label={isMobileOpen ? t("closeMenu") : t("openMenu")}
           aria-expanded={isMobileOpen}
-          className="text-foreground hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft lg:hidden"
+          className="text-foreground hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft lg:hidden"
         >
           {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -219,6 +224,7 @@ export function SiteHeader() {
               type="button"
               onClick={toggleTheme}
               aria-label={t("toggleTheme")}
+              aria-pressed={activeTheme === "dark"}
               className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft"
             >
               <span key={activeTheme} className="theme-icon-enter">
