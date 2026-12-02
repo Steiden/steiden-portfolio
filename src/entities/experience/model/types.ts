@@ -1,9 +1,9 @@
-export type Experience = {
+export type Experience = Readonly<{
   id: string;
   company: string;
   role: string;
-  startDate: string;
-  endDate: string | null;
-  description: string[];
-  technologies: string[];
-};
+  period: string;
+  description: string;
+  details: readonly string[];
+  note?: string;
+}>;
