@@ -1,4 +1,17 @@
 {
+  "navigation": {
+    "ariaLabel": "Main navigation",
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About",
+    "experience": "Experience",
+    "contact": "Contact",
+    "contactButton": "Get in touch",
+    "changeLanguage": "Change language",
+    "toggleTheme": "Toggle color theme",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
   "hero": {
     "eyebrow": "PORTFOLIO · FRONTEND DEVELOPER",
     "title": "Building thoughtful digital experiences.",
