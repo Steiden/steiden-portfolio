@@ -4,6 +4,12 @@ export type ProjectLink = Readonly<{
   kind: "github" | "demo";
 }>;
 
+export type ProjectDetailSection = Readonly<{
+  title: string;
+  description: string;
+  bullets?: readonly string[];
+}>;
+
 export type ProjectContent = Readonly<{
   id: string;
   title: string;
@@ -11,6 +17,8 @@ export type ProjectContent = Readonly<{
   description: string;
   role: string;
   technologies: readonly string[];
+  details?: readonly ProjectDetailSection[];
+  status?: string;
   links?: readonly ProjectLink[];
 }>;
 
