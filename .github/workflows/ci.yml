@@ -35,13 +35,6 @@ jobs:
             pnpm install --no-frozen-lockfile
           fi
 
-      # Temporary PR formatting pass used to identify the exact Prettier output.
-      - name: Format sources for validation
-        if: github.event_name == 'pull_request'
-        run: |
-          pnpm format
-          git --no-pager diff --unified=2
-
       # Keep dependency resolution reproducible for later runs.
       - name: Commit generated lockfile
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
