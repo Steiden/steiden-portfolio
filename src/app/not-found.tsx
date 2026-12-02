@@ -1,11 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 export default function GlobalNotFound() {
   return (
     <>
       <a className="skip-link" href="#main-content">
         Перейти к содержимому
-      </a>
+      </Link>
       <main
         id="main-content"
         tabIndex={-1}
@@ -45,13 +46,13 @@ export default function GlobalNotFound() {
               className="button-sheen bg-accent-button text-on-accent hover:bg-accent-button-hover inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold transition-[background-color,box-shadow] duration-300 hover:shadow-[0_12px_34px_rgba(89,79,219,0.24)] focus-visible:outline-offset-4"
             >
               На главную <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+            </Link>
             <a
               href="/en"
               className="border-border bg-surface text-foreground hover:border-accent hover:text-accent inline-flex min-h-12 items-center rounded-full border px-6 text-sm font-semibold transition-colors focus-visible:outline-offset-4"
             >
               English
-            </a>
+            </Link>
           </div>
         </section>
       </main>
