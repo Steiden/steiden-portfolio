@@ -34,7 +34,8 @@
     "description": "Practical experience building, maintaining, and improving web applications.",
     "technologiesLabel": "Technologies",
     "label": "PROJECT",
-    "placeholder": "The detailed project page is not available yet."
+    "placeholder": "The detailed project page is not available yet.",
+    "backToProjects": "Back to projects"
   },
   "about": {
     "eyebrow": "APPROACH & FOCUS",
