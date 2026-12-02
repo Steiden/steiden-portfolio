@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/entities/project";
+import { AboutSection } from "@/widgets/about-section";
 import { ProjectSection } from "@/widgets/project-section";
 import { HeroSection } from "@/widgets/hero-section";
 import type { Locale } from "@/shared/config/i18n/routing";
@@ -14,9 +15,10 @@ export default async function HomePage({ params }: HomePageProps) {
 
   setRequestLocale(typedLocale);
 
-  const [hero, projects] = await Promise.all([
+  const [hero, projects, about] = await Promise.all([
     getTranslations("hero"),
     getTranslations("projects"),
+    getTranslations("about"),
   ]);
 
   return (
@@ -28,7 +30,8 @@ export default async function HomePage({ params }: HomePageProps) {
         description={hero("description")}
         projectsButton={hero("projectsButton")}
         contactButton={hero("contactButton")}
-        technologies={hero("technologies")}
+        technologiesLabel={hero("technologiesLabel")}
+        technologies={hero.raw("technologies") as string[]}
       />
       <ProjectSection
         eyebrow={projects("eyebrow")}
@@ -36,6 +39,12 @@ export default async function HomePage({ params }: HomePageProps) {
         description={projects("description")}
         technologiesLabel={projects("technologiesLabel")}
         projects={getProjects(typedLocale)}
+      />
+      <AboutSection
+        eyebrow={about("eyebrow")}
+        title={about("title")}
+        paragraphs={about.raw("paragraphs") as string[]}
+        focusAreas={about.raw("focusAreas") as { title: string; description: string }[]}
       />
     </main>
   );
