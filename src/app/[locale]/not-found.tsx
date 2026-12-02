@@ -16,6 +16,8 @@ export default async function NotFound() {
         aria-labelledby="not-found-title"
         className="relative isolate flex min-h-[calc(100svh-76px)] items-center justify-center overflow-hidden px-5 py-20 sm:px-8"
       >
+        <title>{t("title")} | Steiden</title>
+        <meta name="description" content={t("description")} />
         <meta name="robots" content="noindex, nofollow" />
         <div
           aria-hidden="true"
