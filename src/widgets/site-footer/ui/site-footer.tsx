@@ -14,7 +14,7 @@ export function SiteFooter({ copyright, credit, socialLabel }: SiteFooterProps) 
     <footer className="border-border border-t px-5 py-7 sm:px-8">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
         <div>
-          <p className="text-sm font-medium text-foreground">{copyright.replace("{year}", String(year))}</p>
+          <p className="text-sm font-medium text-foreground">© {year} {copyright}</p>
           <p className="mt-1 text-xs text-muted">{credit}</p>
         </div>
         <nav aria-label={socialLabel} className="flex items-center gap-2">
