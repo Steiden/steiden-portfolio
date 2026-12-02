@@ -24,8 +24,7 @@
   "projects": {
     "eyebrow": "SELECTED WORK",
     "title": "Projects I've worked on",
-    "description": "Practical experience building, maintaining, and improving web applications.",
-    "roleLabel": "My role"
+    "description": "Practical experience building, maintaining, and improving web applications."
   },
   "notFound": {
     "title": "Page not found",
