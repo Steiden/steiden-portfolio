@@ -16,7 +16,7 @@
   --accent-soft: #eeedff;
   --accent-button: #9a8bff;
   --accent-button-hover: #8d80fa;
-  --on-accent: #171927;
+  --on-accent: var(--foreground);
   --cyan: #159fbd;
   --violet: #8b70dc;
   --success: #16875a;
@@ -141,6 +141,7 @@ button, a, summary { transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1
     radial-gradient(ellipse at 50% 50%, rgb(91 96 111 / 10%) 0%, rgb(91 96 111 / 4%) 38%, transparent 72%);
   filter: blur(48px);
   opacity: .8;
+  will-change: transform;
 }
 .dark .scroll-ambient-light {
   background:
@@ -170,12 +171,6 @@ button, a, summary { transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-11px); }
 }
-
-@keyframes dropdown-in {
-  from { opacity: 0; transform: translateY(7px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.animate-dropdown { animation: dropdown-in 160ms ease-out both; }
 
 .hero-art {
   perspective: 1200px;
