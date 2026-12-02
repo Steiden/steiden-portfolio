@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Circle, Mouse } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Circle } from "lucide-react";
 import { Link } from "@/shared/config/i18n/navigation";
 
 type HeroSectionProps = {
@@ -54,8 +54,8 @@ export function HeroSection({ availability, greeting, title, description, projec
           <div className="hero-particle hero-particle-two bg-cyan absolute bottom-[22%] left-[17%] size-2 rounded-full shadow-[0_0_18px_rgba(83,216,245,0.8)]" />
         </div>
       </div>
-      <a href="#projects" className="scroll-cue absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-full px-3 py-2 text-muted transition-colors hover:text-accent focus-visible:text-accent" aria-label="Ниже — к проектам">
-        <span className="text-[11px] font-medium tracking-wide">Ниже</span>
+      <a href="#projects" className="scroll-cue absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-full px-3 py-2 text-muted transition-colors hover:text-accent focus-visible:text-accent" aria-label={scrollLabel}>
+        <span className="text-[11px] font-medium tracking-wide">{scrollLabel}</span>
         <span className="mouse-icon" aria-hidden="true"><span /></span>
         <ArrowDown size={13} aria-hidden="true" className="animate-bounce" />
       </a>
