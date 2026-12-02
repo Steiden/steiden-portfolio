@@ -39,7 +39,7 @@ export function ProjectCard({ project, technologiesLabel }: ProjectCardProps) {
           <div className="flex shrink-0 items-center gap-2">
             {project.links.map((link) => {
               const Icon = link.kind === "github" ? Github : ArrowUpRight;
-              return <a key={link.href} href={link.href} target="_blank" rel="noreferrer" aria-label={`${link.label}: ${project.title}`} className="border-border text-muted hover:border-accent hover:bg-accent-soft hover:text-accent inline-flex size-9 items-center justify-center rounded-full border transition-all duration-200"><Icon size={16} aria-hidden="true" /></a>;
+              return <a key={link.href} href={link.href} target="_blank" rel="noreferrer" aria-label={`${link.label}: ${project.title}`} className="border-border text-muted hover:border-accent hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full border transition-all duration-200"><Icon size={16} aria-hidden="true" /></a>;
             })}
           </div>
         ) : null}
