@@ -67,4 +67,4 @@ Deploy the repository to Vercel. Configure `NEXT_PUBLIC_SITE_URL` with the produ
 
 ## Current scope
 
-The complete one-page portfolio is implemented in Russian and English: Hero, Projects, About, Skills, Experience, Contact, and Footer. The layout includes responsive navigation, theme and language controls, localized metadata, sitemap, robots rules, and a custom 404 page. Project screenshots are optional: add files under `public/images/projects/` and set their paths in `src/entities/project/model/data/images.ts`.
+The portfolio is implemented in Russian and English: Hero, Projects, About, Skills, Experience, Contact, and Footer, plus localized case-study pages for Tepay and Machinestore. The layout includes responsive navigation, theme and language controls, localized metadata, sitemap, robots rules, and a custom 404 page. Project screenshots are optional: add files under `public/images/projects/` and set their paths in `src/entities/project/model/data/images.ts`.
