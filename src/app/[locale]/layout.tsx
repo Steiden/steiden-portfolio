@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Manrope } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/app/providers/theme-provider";
 import { SiteHeader } from "@/widgets/site-header";
@@ -27,14 +27,45 @@ type LocaleLayoutProps = Readonly<{
   params: Promise<{ locale: string }>;
 }>;
 
-export const metadata: Metadata = {
-  title: {
-    default: "Steiden — Frontend Developer",
-    template: "%s | Steiden",
-  },
-  description: "Frontend Developer with Backend skills. Selected projects and experience.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://steiden.ru"),
-};
+type MetadataProps = Readonly<{
+  params: Promise<{ locale: string }>;
+}>;
+
+export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  const title = t("title");
+  const description = t("description");
+
+  return {
+    title: {
+      default: title,
+      template: "%s | Steiden",
+    },
+    description,
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://steiden.ru"),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        ru: "/ru",
+        en: "/en",
+      },
+    },
+    openGraph: {
+      type: "website",
+      siteName: "Steiden",
+      title,
+      description,
+      locale: locale === "ru" ? "ru_RU" : "en_US",
+      url: `/${locale}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
