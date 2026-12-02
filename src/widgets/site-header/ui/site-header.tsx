@@ -119,7 +119,7 @@ export function SiteHeader() {
             <a
               key={item.key}
               href={item.href}
-              className="nav-link rounded-full px-3 py-2 text-sm text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent focus-visible:bg-accent-soft focus-visible:text-accent"
+              className="nav-link inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent focus-visible:bg-accent-soft focus-visible:text-accent"
             >
               {t(item.key)}
             </a>
@@ -134,7 +134,7 @@ export function SiteHeader() {
               aria-label={t("changeLanguage")}
               aria-expanded={isLanguageOpen}
               aria-controls="language-options"
-              className="text-muted hover:bg-accent-soft hover:text-accent inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm transition-all duration-200 focus-visible:bg-accent-soft"
+              className="text-muted hover:bg-accent-soft hover:text-accent inline-flex h-11 items-center gap-2 rounded-full px-3 text-sm transition-all duration-200 focus-visible:bg-accent-soft"
             >
               <Globe2 size={16} aria-hidden="true" />
               <span>{locale.toUpperCase()}</span>
@@ -187,6 +187,7 @@ export function SiteHeader() {
           onClick={() => setIsMobileOpen((isOpen) => !isOpen)}
           aria-label={isMobileOpen ? t("closeMenu") : t("openMenu")}
           aria-expanded={isMobileOpen}
+          aria-controls="mobile-navigation"
           className="text-foreground hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft lg:hidden"
         >
           {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -195,7 +196,7 @@ export function SiteHeader() {
 
       {isMobileOpen && (
         <div className="border-border bg-background animate-dropdown border-t px-5 py-5 lg:hidden">
-          <nav aria-label={t("ariaLabel")} className="mx-auto flex max-w-[1200px] flex-col gap-1">
+          <nav id="mobile-navigation" aria-label={t("ariaLabel")} className="mx-auto flex max-w-[1200px] flex-col gap-1">
             {navigationItems.map((item) => (
               <a
                 key={item.key}
@@ -225,7 +226,7 @@ export function SiteHeader() {
               onClick={toggleTheme}
               aria-label={t("toggleTheme")}
               aria-pressed={activeTheme === "dark"}
-              className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft"
+              className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft"
             >
               <span key={activeTheme} className="theme-icon-enter">
                 {activeTheme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
