@@ -22,8 +22,10 @@
     "technologies": "React · Next.js · TypeScript · Node.js"
   },
   "projects": {
-    "label": "PROJECT",
-    "placeholder": "The project case study will be added in a later development stage."
+    "eyebrow": "SELECTED WORK",
+    "title": "Projects I've worked on",
+    "description": "Practical experience building, maintaining, and improving web applications.",
+    "roleLabel": "My role"
   },
   "notFound": {
     "title": "Page not found",
