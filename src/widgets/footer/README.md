@@ -1,1 +1,1 @@
-This slice/widget will be implemented in a later approved iteration.
+The site footer is implemented in `src/widgets/site-footer/`.
