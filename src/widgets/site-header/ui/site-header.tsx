@@ -67,7 +67,7 @@ export function SiteHeader() {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [isLanguageOpen, isMobileOpen]);
 
   const changeLocale = (nextLocale: Locale) => {
     setIsLanguageOpen(false);
