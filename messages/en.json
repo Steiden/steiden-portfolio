@@ -10,7 +10,8 @@
     "changeLanguage": "Change language",
     "toggleTheme": "Toggle color theme",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "skills": "Skills"
   },
   "hero": {
     "availability": "Open to opportunities",
@@ -20,7 +21,12 @@
     "projectsButton": "Projects",
     "contactButton": "Get in touch",
     "technologiesLabel": "Core stack",
-    "technologies": ["React", "Next.js", "TypeScript", "Node.js"]
+    "technologies": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js"
+    ]
   },
   "projects": {
     "eyebrow": "SELECTED WORK",
@@ -57,5 +63,92 @@
     "title": "Page not found",
     "description": "The address may have changed or the page may no longer exist.",
     "backHome": "Back to home"
+  },
+  "skills": {
+    "eyebrow": "TECHNOLOGIES & TOOLS",
+    "title": "My tech stack",
+    "description": "The tools I use to build interfaces, backend functionality, and test application quality.",
+    "groups": [
+      {
+        "title": "Frontend Development",
+        "technologies": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS",
+          "SCSS",
+          "Zustand"
+        ]
+      },
+      {
+        "title": "Backend Development",
+        "technologies": [
+          "Node.js",
+          "Express",
+          "Prisma",
+          "PostgreSQL",
+          "REST API"
+        ]
+      },
+      {
+        "title": "Tools & Testing",
+        "technologies": [
+          "Git",
+          "Docker",
+          "Playwright",
+          "Vitest"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "PRACTICAL EXPERIENCE",
+    "title": "Experience",
+    "description": "Commercial development and work on an independent product.",
+    "items": [
+      {
+        "id": "dartagency",
+        "company": "DartAgency",
+        "role": "Frontend Developer",
+        "period": "February 2024 — August 2025",
+        "description": "Worked on the agency's commercial web projects, building and improving user interfaces, creating components, and maintaining existing solutions.",
+        "details": [
+          "Building interfaces from design mockups.",
+          "Creating and improving Vue.js components.",
+          "Integrating APIs and working with returned data.",
+          "Fixing bugs, refactoring, and improving existing code.",
+          "Providing support and minor updates to backend parts of projects."
+        ]
+      },
+      {
+        "id": "tepay",
+        "company": "Tepay",
+        "role": "Frontend / Backend Developer",
+        "period": "February 2025 — October 2025 · Independent project",
+        "description": "Developed an MVP service with a colleague. Implemented most of the frontend and backend, the server owner dashboard, shopping cart, product management, and role-based access control.",
+        "details": [
+          "Building interfaces and server-side business logic.",
+          "Working with PostgreSQL, Prisma, and APIs.",
+          "Implementing the dashboard and product management.",
+          "Automated unit, integration, and E2E tests."
+        ],
+        "note": "The MVP was completed. Further development is paused until the public launch."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "LET'S CONNECT",
+    "title": "Have a project in mind?",
+    "description": "Let's discuss how to bring it to life.",
+    "name": "Steiden",
+    "buttonLabel": "Get in touch",
+    "telegram": "Telegram",
+    "vk": "VK",
+    "email": "Email"
+  },
+  "footer": {
+    "copyright": "© {year} Steiden",
+    "credit": "Designed & developed by Steiden"
   }
 }
