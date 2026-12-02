@@ -37,7 +37,7 @@ export default function GlobalNotFound() {
       <body>
         <a className="skip-link" href="#main-content">
           Перейти к содержимому
-        </Link>
+        </a>
         <main
           id="main-content"
           tabIndex={-1}
@@ -77,7 +77,7 @@ export default function GlobalNotFound() {
                 className="border-border bg-surface text-foreground hover:border-accent hover:text-accent inline-flex min-h-12 items-center rounded-full border px-6 text-sm font-semibold transition-colors focus-visible:outline-offset-4"
               >
                 English
-            </Link>
+              </Link>
             </div>
           </section>
         </main>
