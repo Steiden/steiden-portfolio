@@ -66,10 +66,21 @@ export function ProjectCard({ project, technologiesLabel }: ProjectCardProps) {
 
       <p className="text-muted mt-3 max-w-[620px] text-sm leading-7">{project.description}</p>
 
-      <p className="text-muted mt-4 text-xs">
-        <span className="sr-only">{technologiesLabel}: </span>
-        {project.technologies.join(" · ")}
-      </p>
+      <div className="mt-4">
+        <p className="text-muted mb-2 font-mono text-[11px] tracking-[0.14em] uppercase">
+          {technologiesLabel}
+        </p>
+        <ul aria-label={technologiesLabel} className="flex flex-wrap gap-2">
+          {project.technologies.map((technology) => (
+            <li
+              key={technology}
+              className="border-border bg-surface/70 text-muted rounded-full border px-2.5 py-1 text-[11px] font-medium"
+            >
+              {technology}
+            </li>
+          ))}
+        </ul>
+      </div>
     </article>
   );
 }
