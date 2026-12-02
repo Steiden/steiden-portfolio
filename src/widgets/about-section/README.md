@@ -1,1 +1,1 @@
-This slice/widget will be implemented in a later approved iteration.
+About section: approved localized biography and three development focus areas.
