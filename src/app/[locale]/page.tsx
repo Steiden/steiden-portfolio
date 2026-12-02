@@ -86,7 +86,7 @@ export default async function HomePage({ params }: HomePageProps) {
           emailLabel={contact("email")}
         />
       </main>
-      <SiteFooter copyright={footer("copyright")} credit={footer("credit")} />
+      <SiteFooter\n        copyright={footer("copyright")}\n        credit={footer("credit")}\n        socialLabel={footer("socialLabel")}\n      />
     </>
   );
 }
