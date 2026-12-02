@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, Github, Image as ImageIcon } from "lucide-react";
 import type { Project } from "../model/types";
+import { Link } from "@/shared/config/i18n/navigation";
 
 type ProjectCardProps = {
   project: Project;
@@ -40,7 +41,13 @@ export function ProjectCard({ project, technologiesLabel }: ProjectCardProps) {
 
       <div className="mt-3 flex items-start justify-between gap-4">
         <h3 className="text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
-          {project.title}
+          <Link
+            href={`/projects/${project.id}`}
+            className="hover:text-accent inline-flex items-center gap-2 transition-colors"
+          >
+            {project.title}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         </h3>
         {project.links?.length ? (
           <div className="flex shrink-0 items-center gap-2">
