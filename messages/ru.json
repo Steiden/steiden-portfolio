@@ -10,7 +10,8 @@
     "changeLanguage": "Изменить язык",
     "toggleTheme": "Переключить тему",
     "openMenu": "Открыть меню",
-    "closeMenu": "Закрыть меню"
+    "closeMenu": "Закрыть меню",
+    "skills": "Навыки"
   },
   "hero": {
     "availability": "Открыт к предложениям",
@@ -20,7 +21,12 @@
     "projectsButton": "Проекты",
     "contactButton": "Связаться",
     "technologiesLabel": "Основной стек",
-    "technologies": ["React", "Next.js", "TypeScript", "Node.js"]
+    "technologies": [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Node.js"
+    ]
   },
   "projects": {
     "eyebrow": "ИЗБРАННЫЕ ПРОЕКТЫ",
@@ -57,5 +63,92 @@
     "title": "Страница не найдена",
     "description": "Возможно, адрес был изменён или страница больше не существует.",
     "backHome": "Вернуться на главную"
+  },
+  "skills": {
+    "eyebrow": "ТЕХНОЛОГИИ И ИНСТРУМЕНТЫ",
+    "title": "Мой стек",
+    "description": "Инструменты, которые использую для разработки интерфейсов, серверной логики и проверки качества приложений.",
+    "groups": [
+      {
+        "title": "Frontend Development",
+        "technologies": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS",
+          "SCSS",
+          "Zustand"
+        ]
+      },
+      {
+        "title": "Backend Development",
+        "technologies": [
+          "Node.js",
+          "Express",
+          "Prisma",
+          "PostgreSQL",
+          "REST API"
+        ]
+      },
+      {
+        "title": "Tools & Testing",
+        "technologies": [
+          "Git",
+          "Docker",
+          "Playwright",
+          "Vitest"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "ПРАКТИЧЕСКИЙ ОПЫТ",
+    "title": "Опыт работы",
+    "description": "Коммерческая разработка и работа над собственным продуктом.",
+    "items": [
+      {
+        "id": "dartagency",
+        "company": "DartAgency",
+        "role": "Frontend Developer",
+        "period": "Февраль 2024 — Август 2025",
+        "description": "Работа над коммерческими веб-проектами агентства: разработка и доработка пользовательских интерфейсов, создание компонентов и поддержка существующих решений.",
+        "details": [
+          "Разработка интерфейсов по дизайн-макетам.",
+          "Создание и доработка компонентов на Vue.js.",
+          "Интеграция с API и работа с получаемыми данными.",
+          "Исправление ошибок, рефакторинг и улучшение существующего кода.",
+          "Поддержка и небольшие доработки Backend-части проектов."
+        ]
+      },
+      {
+        "id": "tepay",
+        "company": "Tepay",
+        "role": "Frontend / Backend Developer",
+        "period": "Февраль 2025 — Октябрь 2025 · Отдельный проект",
+        "description": "Разработка MVP сервиса совместно с коллегой. Реализовал основную часть Frontend и Backend, личный кабинет владельца сервера, корзину, управление товарами и разграничение ролей и прав доступа.",
+        "details": [
+          "Разработка интерфейсов и серверной бизнес-логики.",
+          "Работа с PostgreSQL, Prisma и API.",
+          "Реализация личного кабинета и управления товарами.",
+          "Автоматизированные Unit, Integration и E2E-тесты."
+        ],
+        "note": "MVP разработан. Дальнейшая работа над проектом приостановлена до публичного запуска."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "БУДЕМ НА СВЯЗИ",
+    "title": "Есть идея для проекта?",
+    "description": "Давайте обсудим, как воплотить её в жизнь.",
+    "name": "Steiden",
+    "buttonLabel": "Связаться",
+    "telegram": "Telegram",
+    "vk": "ВКонтакте",
+    "email": "Email"
+  },
+  "footer": {
+    "copyright": "© {year} Steiden",
+    "credit": "Designed & developed by Steiden"
   }
 }
