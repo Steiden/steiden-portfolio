@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Geist_Mono, Manrope } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,6 +8,18 @@ import { routing } from "@/shared/config/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
 import type { Locale } from "@/shared/config/i18n/routing";
 import "@/app/globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 type LocaleLayoutProps = Readonly<{
   children: React.ReactNode;
@@ -19,15 +32,15 @@ export const metadata: Metadata = {
     template: "%s | Steiden",
   },
   description: "Frontend Developer with Backend skills. Selected projects and experience.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://steiden.ru"),
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#101318" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0c14" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fc" },
   ],
 };
 
@@ -50,7 +63,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body>
+      <body className={`${manrope.variable} ${geistMono.variable}`}>
         <Analytics />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>{children}</ThemeProvider>
