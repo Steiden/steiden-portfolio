@@ -1,10 +1,4 @@
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-
-export const metadata: Metadata = {
-  title: "404 — Page not found",
-  robots: { index: false, follow: false },
-};
 
 export default function GlobalNotFound() {
   return (
@@ -15,6 +9,7 @@ export default function GlobalNotFound() {
       aria-labelledby="global-not-found-title"
       className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-background px-5 py-20 text-center sm:px-8"
     >
+      <meta name="robots" content="noindex, nofollow" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(113,103,248,0.16),transparent_48%)]"
