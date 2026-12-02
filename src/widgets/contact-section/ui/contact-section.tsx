@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { contactLinks } from "@/shared/config/contacts";
 import { ArrowUpRight, Mail, MessageCircle, Send } from "lucide-react";
 
@@ -55,13 +56,24 @@ export function ContactSection({ eyebrow, title, description, name, buttonLabel,
           <button type="button" ref={triggerRef} aria-expanded={isOpen} aria-controls={isOpen ? "contact-menu" : undefined} onClick={() => setIsOpen((open) => !open)} className="inline-flex min-h-12 items-center gap-3 button-sheen rounded-full bg-white px-6 text-sm font-semibold text-[#171927] transition-[background-color,box-shadow] duration-300 hover:bg-[#f2f0ff] hover:shadow-[0_10px_30px_rgba(255,255,255,0.16)] focus-visible:outline-offset-4">
             {buttonLabel}<ArrowUpRight size={16} aria-hidden="true" className={`transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} />
           </button>
+          <AnimatePresence>
           {isOpen && (
-            <div id="contact-menu" role="group" aria-label={buttonLabel} className="border-border bg-surface absolute bottom-full left-1/2 z-10 mb-3 flex min-w-52 origin-bottom animate-dropdown -translate-x-1/2 flex-col gap-1 rounded-2xl border p-2 text-left shadow-2xl">
+            <motion.div
+              id="contact-menu"
+              role="group"
+              aria-label={buttonLabel}
+              initial={{ opacity: 0, y: 7, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 5, scale: 0.97 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              style={{ transformOrigin: "bottom center" }}
+              className="border-border bg-surface absolute bottom-full left-1/2 z-10 mb-3 flex min-w-52 origin-bottom -translate-x-1/2 flex-col gap-1 rounded-2xl border p-2 text-left shadow-2xl">
               <a href={contactLinks.telegram} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)} className="text-muted hover:bg-background-secondary hover:text-accent flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Send size={16} aria-hidden="true" />{telegramLabel}</a>
               <a href={contactLinks.vk} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)} className="text-muted hover:bg-background-secondary hover:text-accent flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><MessageCircle size={16} aria-hidden="true" />{vkLabel}</a>
               <a href={`mailto:${contactLinks.email}`} onClick={() => setIsOpen(false)} className="text-muted hover:bg-background-secondary hover:text-accent flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Mail size={16} aria-hidden="true" />{emailLabel}</a>
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </div>
     </section>
