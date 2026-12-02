@@ -27,9 +27,24 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     return {};
   }
 
+  const projectUrl = `/${locale}/projects/${slug}`;
+
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: projectUrl,
+      languages: {
+        ru: `/ru/projects/${slug}`,
+        en: `/en/projects/${slug}`,
+      },
+    },
+    openGraph: {
+      type: "article",
+      title: project.title,
+      description: project.description,
+      url: projectUrl,
+    },
   };
 }
 
