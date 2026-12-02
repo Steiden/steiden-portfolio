@@ -1,6 +1,6 @@
-import type { ProjectContent } from "../types";
+import type { Project } from "../types";
 
-export const projectsRu: ProjectContent[] = [
+export const projectsRu: Project[] = [
   {
     id: "tepay",
     title: "Tepay",
@@ -9,6 +9,8 @@ export const projectsRu: ProjectContent[] = [
       "Разработка MVP сервиса онлайн-платежей и управления игровыми товарами. Реализованы пользовательская часть, личный кабинет владельца сервера, корзина и разграничение ролей.",
     role: "Frontend / Backend Developer",
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Playwright"],
+    // Добавь изображение в public/images/projects и укажи путь здесь.
+    image: null,
   },
   {
     id: "machinestore",
