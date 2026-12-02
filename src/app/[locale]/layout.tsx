@@ -5,6 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/app/providers/theme-provider";
 import { SiteHeader } from "@/widgets/site-header";
+import { ScrollAmbientLight } from "@/shared/ui/scroll-ambient-light";
 import { routing } from "@/shared/config/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
 import type { Locale } from "@/shared/config/i18n/routing";
@@ -128,6 +129,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <Analytics />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
+            <ScrollAmbientLight />
             <a className="skip-link" href="#main-content">
               {navigation("skipToContent")}
             </a>
