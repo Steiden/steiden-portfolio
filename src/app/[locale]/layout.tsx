@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/app/providers/theme-provider";
+import { SiteHeader } from "@/widgets/site-header";
 import { routing } from "@/shared/config/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
 import type { Locale } from "@/shared/config/i18n/routing";
@@ -66,7 +67,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body className={`${manrope.variable} ${geistMono.variable}`}>
         <Analytics />
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <SiteHeader />
+            {children}
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>
