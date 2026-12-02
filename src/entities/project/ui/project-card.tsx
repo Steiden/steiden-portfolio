@@ -35,7 +35,7 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
       <div className="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span className="font-mono tracking-[0.12em] uppercase">{project.category}</span>
         <span aria-hidden="true" className="bg-accent size-1 rounded-full" />
-        <span>{project.role}</span>
+        <span>{roleLabel}: {project.role}</span>
       </div>
 
       <div className="mt-3 flex items-start justify-between gap-4">
@@ -66,10 +66,7 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
 
       <p className="text-muted mt-3 max-w-[620px] text-sm leading-7">{project.description}</p>
 
-      <p className="text-muted mt-4 text-xs">
-        <span className="sr-only">{roleLabel}: </span>
-        {project.technologies.join(" · ")}
-      </p>
+      <p className="text-muted mt-4 text-xs">{project.technologies.join(" · ")}</p>
     </article>
   );
 }
