@@ -8,6 +8,7 @@ export default function GlobalNotFound() {
       </a>
       <main
         id="main-content"
+        tabIndex={-1}
         aria-labelledby="global-not-found-title"
         className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-background px-5 py-20 text-center sm:px-8"
       >
