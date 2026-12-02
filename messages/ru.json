@@ -1,4 +1,17 @@
 {
+  "navigation": {
+    "ariaLabel": "Основная навигация",
+    "home": "Главная",
+    "projects": "Проекты",
+    "about": "Обо мне",
+    "experience": "Опыт",
+    "contact": "Контакты",
+    "contactButton": "Связаться",
+    "changeLanguage": "Изменить язык",
+    "toggleTheme": "Переключить тему",
+    "openMenu": "Открыть меню",
+    "closeMenu": "Закрыть меню"
+  },
   "hero": {
     "eyebrow": "ПОРТФОЛИО · FRONTEND DEVELOPER",
     "title": "Создаю современные цифровые продукты.",
