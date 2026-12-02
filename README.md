@@ -55,7 +55,7 @@ The `next-intl` proxy handles locale negotiation and locale cookies.
 
 ## Content
 
-Interface translations belong in `messages/*.json`. Portfolio content (projects, skills and experience) belongs in typed TypeScript data modules under the corresponding `entities` slices.
+Interface copy and localized portfolio content belong in `messages/ru.json` and `messages/en.json`. Project records use typed modules under `src/entities/project/model/data/`.
 
 ## Environment
 
@@ -67,4 +67,4 @@ Deploy the repository to Vercel. Configure `NEXT_PUBLIC_SITE_URL` with the produ
 
 ## Current scope
 
-The initial design foundation, localized Hero, responsive Header, and Projects section are implemented. Project content is stored in typed locale-specific data modules under `src/entities/project/model/data/`. Add screenshots under `public/images/projects/` and set each project's image path once in `src/entities/project/model/data/images.ts`. About, Skills, Experience, Contact, and detailed project pages will be implemented in subsequent iterations. GitHub Actions validates formatting, linting, TypeScript, unit tests, the production build, and localized production routes.
+The complete one-page portfolio is implemented in Russian and English: Hero, Projects, About, Skills, Experience, Contact, and Footer. The layout includes responsive navigation, theme and language controls, localized metadata, sitemap, robots rules, and a custom 404 page. Project screenshots are optional: add files under `public/images/projects/` and set their paths in `src/entities/project/model/data/images.ts`.
