@@ -33,7 +33,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <HeroSection
           availability={hero("availability")}
           greeting={hero("greeting")}
