@@ -196,7 +196,7 @@ export function SiteHeader() {
           aria-controls={isMobileOpen ? "mobile-navigation" : undefined}
           className="text-foreground hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft lg:hidden"
         >
-          {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
+          {isMobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
       </div>
 
@@ -235,7 +235,7 @@ export function SiteHeader() {
               className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft"
             >
               <span key={activeTheme} className="theme-icon-enter">
-                {activeTheme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+                {activeTheme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
               </span>
             </button>
           </div>
