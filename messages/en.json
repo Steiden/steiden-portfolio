@@ -13,9 +13,13 @@
     "closeMenu": "Close menu"
   },
   "hero": {
-    "eyebrow": "PORTFOLIO · FRONTEND DEVELOPER",
-    "title": "Building thoughtful digital experiences.",
-    "description": "Frontend Developer with Backend skills. I design interfaces, build web applications and care about implementation quality."
+    "availability": "Open to opportunities",
+    "greeting": "Hi, I'm Daniil",
+    "title": "Frontend Developer",
+    "description": "I build modern and functional web interfaces with React and Next.js. I focus on architecture, usability, and code quality. I also work with backend logic and databases.",
+    "projectsButton": "Projects",
+    "contactButton": "Get in touch",
+    "technologies": "React · Next.js · TypeScript · Node.js"
   },
   "projects": {
     "label": "PROJECT",
