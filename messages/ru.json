@@ -150,5 +150,9 @@
   "footer": {
     "copyright": "© {year} Steiden",
     "credit": "Designed & developed by Steiden"
+  },
+  "metadata": {
+    "title": "Steiden — Frontend-разработчик",
+    "description": "Портфолио Даниила: разработка интерфейсов на React и Next.js, проекты, навыки и опыт работы."
   }
 }
