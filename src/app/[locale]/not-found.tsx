@@ -1,13 +1,7 @@
-import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/shared/config/i18n/navigation";
 import { SiteFooter } from "@/widgets/site-footer";
-
-export const metadata: Metadata = {
-  title: "404 — Page not found",
-  robots: { index: false, follow: false },
-};
 
 export default async function NotFound() {
   const [t, footer] = await Promise.all([
@@ -22,6 +16,7 @@ export default async function NotFound() {
         aria-labelledby="not-found-title"
         className="relative isolate flex min-h-[calc(100svh-76px)] items-center justify-center overflow-hidden px-5 py-20 sm:px-8"
       >
+        <meta name="robots" content="noindex, nofollow" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(113,103,248,0.16),transparent_48%)]"
