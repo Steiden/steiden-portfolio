@@ -2,7 +2,8 @@ import { Github, Send } from "lucide-react";
 
 type SiteFooterProps = {
   copyright: string;
-  credit: string;\n  socialLabel: string;
+  credit: string;
+  socialLabel: string;
 };
 
 export function SiteFooter({ copyright, credit, socialLabel }: SiteFooterProps) {
