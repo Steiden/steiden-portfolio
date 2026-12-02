@@ -134,6 +134,10 @@ button, a, summary { transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1
 }
 .animate-dropdown { animation: dropdown-in 160ms ease-out both; }
 
+.hero-art {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
 .hero-object-aura {
   background:
     radial-gradient(ellipse at 50% 48%, rgb(113 103 248 / 22%), transparent 58%),
