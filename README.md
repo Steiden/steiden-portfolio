@@ -67,4 +67,4 @@ Deploy the repository to Vercel. Configure `NEXT_PUBLIC_SITE_URL` with the produ
 
 ## Current scope
 
-This is the initial architecture foundation. Project content, the full design system, theme and language controls, detailed project pages, and automated test cases will be implemented in subsequent approved iterations. GitHub Actions already validates formatting, linting, TypeScript, the production build, and localized production routes.
+The initial design foundation, localized Hero, responsive Header, and Projects section are implemented. Project content is stored in typed locale-specific data modules under `src/entities/project/model/data/`. Add screenshots under `public/images/projects/` and set each project's `image` path in both locale files. About, Skills, Experience, Contact, and detailed project pages will be implemented in subsequent iterations. GitHub Actions validates formatting, linting, TypeScript, unit tests, the production build, and localized production routes.
