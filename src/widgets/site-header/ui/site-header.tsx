@@ -113,7 +113,7 @@ export function SiteHeader() {
         <a
           href="#home"
           className="text-foreground hover:text-accent rounded-full font-mono text-xl font-semibold tracking-tight transition-colors focus-visible:outline-offset-4"
-          aria-label="Steiden — home"
+          aria-label={`Steiden — ${t("home")}`}
         >
           Steiden<span className="text-accent">.</span>
         </a>
