@@ -79,6 +79,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {t("backToProjects")}
           </Link>
 
+          <ScrollReveal>
           <header className="mt-12 max-w-[780px]">
             <p className="font-mono text-xs tracking-[0.16em] text-accent">{project.category}</p>
             <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-[-0.055em] text-foreground sm:text-6xl">
@@ -97,7 +98,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               ))}
             </ul>
           </header>
+          </ScrollReveal>
 
+          <ScrollReveal delay={0.06}>
           <div className="border-border bg-background-secondary relative mt-12 aspect-[16/9] overflow-hidden rounded-2xl border">
             {project.image ? (
               <Image
@@ -115,11 +118,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
             )}
           </div>
+          </ScrollReveal>
 
           {project.status ? (
-            <p className="border-accent/30 bg-accent-soft/50 mt-8 rounded-xl border-l-2 px-5 py-4 text-sm leading-7 text-muted">
-              {project.status}
-            </p>
+            <ScrollReveal delay={0.08}>
+              <p className="border-accent/30 bg-accent-soft/50 mt-8 rounded-xl border-l-2 px-5 py-4 text-sm leading-7 text-muted">
+                {project.status}
+              </p>
+            </ScrollReveal>
           ) : null}
 
           <div className="mt-14 space-y-12">
