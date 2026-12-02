@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, Globe2, Menu, Moon, Sun, X } from "lucide-react";
@@ -21,6 +22,10 @@ const navigationItems = [
   { href: "#contact", key: "contact" },
 ] as const;
 
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (callback: () => void) => unknown;
+};
+
 export function SiteHeader() {
   const t = useTranslations("navigation");
   const locale = useLocale() as Locale;
@@ -34,7 +39,7 @@ export function SiteHeader() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const activeTheme = resolvedTheme ?? "dark";
 
-  // Close all header popovers when the user clicks outside or presses Escape.
+  // Dismiss header menus when the user clicks outside or presses Escape.
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
@@ -63,23 +68,59 @@ export function SiteHeader() {
   const changeLocale = (nextLocale: Locale) => {
     setIsLanguageOpen(false);
     setIsMobileOpen(false);
-    router.replace(pathname, { locale: nextLocale });
+
+    // Keep the current scroll position while the locale route is replaced.
+    router.replace(pathname, { locale: nextLocale, scroll: false });
   };
 
-  const toggleTheme = () => {
-    setTheme(activeTheme === "dark" ? "light" : "dark");
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const nextTheme = activeTheme === "dark" ? "light" : "dark";
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const transitionDocument = document as DocumentWithViewTransition;
+
+    if (!transitionDocument.startViewTransition || prefersReducedMotion) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    // Reveal the new palette from the clicked theme button.
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.ceil(
+      Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      ) * 1.5,
+    );
+
+    document.documentElement.style.setProperty("--theme-transition-x", `${x}px`);
+    document.documentElement.style.setProperty("--theme-transition-y", `${y}px`);
+    document.documentElement.style.setProperty("--theme-transition-radius", `${radius}px`);
+
+    transitionDocument.startViewTransition(() => {
+      flushSync(() => setTheme(nextTheme));
+    });
   };
 
   return (
-    <header ref={headerRef} className="border-border/70 bg-background/85 sticky top-0 z-50 border-b backdrop-blur-xl">
+    <header ref={headerRef} className="site-header-glass sticky top-0 z-50 border-b">
       <div className="mx-auto flex h-[76px] w-full max-w-[1200px] items-center justify-between px-5 sm:px-8">
-        <a href="#home" className="text-foreground hover:text-accent rounded-full font-mono text-xl font-semibold tracking-tight transition-colors focus-visible:outline-offset-4" aria-label="Steiden — home">
+        <a
+          href="#home"
+          className="text-foreground hover:text-accent rounded-full font-mono text-xl font-semibold tracking-tight transition-colors focus-visible:outline-offset-4"
+          aria-label="Steiden — home"
+        >
           Steiden<span className="text-accent">.</span>
         </a>
 
         <nav aria-label={t("ariaLabel")} className="hidden items-center gap-1 lg:flex">
           {navigationItems.map((item) => (
-            <a key={item.key} href={item.href} className="nav-link rounded-full px-3 py-2 text-sm text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent focus-visible:bg-accent-soft focus-visible:text-accent">
+            <a
+              key={item.key}
+              href={item.href}
+              className="nav-link rounded-full px-3 py-2 text-sm text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent focus-visible:bg-accent-soft focus-visible:text-accent"
+            >
               {t(item.key)}
             </a>
           ))}
@@ -87,29 +128,62 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <div ref={languageRef} className="relative">
-            <button type="button" onClick={() => setIsLanguageOpen((isOpen) => !isOpen)} aria-label={t("changeLanguage")} aria-expanded={isLanguageOpen} className="text-muted hover:bg-accent-soft hover:text-accent inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm transition-all duration-200 focus-visible:bg-accent-soft">
+            <button
+              type="button"
+              onClick={() => setIsLanguageOpen((isOpen) => !isOpen)}
+              aria-label={t("changeLanguage")}
+              aria-expanded={isLanguageOpen}
+              className="text-muted hover:bg-accent-soft hover:text-accent inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm transition-all duration-200 focus-visible:bg-accent-soft"
+            >
               <Globe2 size={16} aria-hidden="true" />
               <span>{locale.toUpperCase()}</span>
             </button>
             {isLanguageOpen && (
               <div className="border-border bg-surface absolute top-full right-0 mt-2 min-w-24 origin-top-right animate-dropdown rounded-xl border p-1 shadow-xl">
                 {locales.map((item) => (
-                  <button key={item.code} type="button" onClick={() => changeLocale(item.code)} className={`hover:bg-background-secondary block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${locale === item.code ? "text-accent" : "text-muted"}`} aria-current={locale === item.code ? "true" : undefined}>
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => changeLocale(item.code)}
+                    className={`hover:bg-background-secondary block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${locale === item.code ? "text-accent" : "text-muted"}`}
+                    aria-current={locale === item.code ? "true" : undefined}
+                  >
                     {item.label}
                   </button>
                 ))}
               </div>
             )}
           </div>
-          <button type="button" onClick={toggleTheme} aria-label={t("toggleTheme")} className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-all duration-200 focus-visible:bg-accent-soft">
-            {activeTheme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t("toggleTheme")}
+            className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-all duration-200 focus-visible:bg-accent-soft"
+          >
+            <span key={activeTheme} className="theme-icon-enter">
+              {activeTheme === "dark" ? (
+                <Sun size={17} aria-hidden="true" />
+              ) : (
+                <Moon size={17} aria-hidden="true" />
+              )}
+            </span>
           </button>
-          <a href="#contact" className="bg-accent hover:bg-accent-hover ml-2 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(113,103,248,0.25)] focus-visible:outline-offset-4">
-            {t("contactButton")}<ArrowUpRight size={15} aria-hidden="true" />
+          <a
+            href="#contact"
+            className="bg-accent-button text-on-accent hover:bg-accent-button-hover ml-2 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(89,79,219,0.16)] focus-visible:outline-offset-4"
+          >
+            {t("contactButton")}
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
 
-        <button type="button" onClick={() => setIsMobileOpen((isOpen) => !isOpen)} aria-label={isMobileOpen ? t("closeMenu") : t("openMenu")} aria-expanded={isMobileOpen} className="text-foreground hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft lg:hidden">
+        <button
+          type="button"
+          onClick={() => setIsMobileOpen((isOpen) => !isOpen)}
+          aria-label={isMobileOpen ? t("closeMenu") : t("openMenu")}
+          aria-expanded={isMobileOpen}
+          className="text-foreground hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft lg:hidden"
+        >
           {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
@@ -118,7 +192,12 @@ export function SiteHeader() {
         <div className="border-border bg-background animate-dropdown border-t px-5 py-5 lg:hidden">
           <nav aria-label={t("ariaLabel")} className="mx-auto flex max-w-[1200px] flex-col gap-1">
             {navigationItems.map((item) => (
-              <a key={item.key} href={item.href} onClick={() => setIsMobileOpen(false)} className="nav-link text-muted hover:bg-accent-soft hover:text-accent rounded-xl px-3 py-3 text-sm transition-colors focus-visible:bg-accent-soft focus-visible:text-accent">
+              <a
+                key={item.key}
+                href={item.href}
+                onClick={() => setIsMobileOpen(false)}
+                className="nav-link text-muted hover:bg-accent-soft hover:text-accent rounded-xl px-3 py-3 text-sm transition-colors focus-visible:bg-accent-soft focus-visible:text-accent"
+              >
                 {t(item.key)}
               </a>
             ))}
@@ -126,13 +205,25 @@ export function SiteHeader() {
           <div className="border-border mx-auto mt-4 flex max-w-[1200px] items-center justify-between border-t pt-4">
             <div className="flex items-center gap-2">
               {locales.map((item) => (
-                <button key={item.code} type="button" onClick={() => changeLocale(item.code)} className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent-soft ${locale === item.code ? "bg-accent-soft text-accent" : "text-muted hover:text-accent"}`}>
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => changeLocale(item.code)}
+                  className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent-soft ${locale === item.code ? "bg-accent-soft text-accent" : "text-muted hover:text-accent"}`}
+                >
                   {item.label}
                 </button>
               ))}
             </div>
-            <button type="button" onClick={toggleTheme} aria-label={t("toggleTheme")} className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft">
-              {activeTheme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={t("toggleTheme")}
+              className="text-muted hover:bg-accent-soft hover:text-accent inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft"
+            >
+              <span key={activeTheme} className="theme-icon-enter">
+                {activeTheme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+              </span>
             </button>
           </div>
         </div>
