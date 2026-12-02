@@ -1,20 +1,13 @@
+import type { Experience } from "@/entities/experience";
 import { ArrowUpRight } from "lucide-react";
 
-type ExperienceItem = Readonly<{
-  id: string;
-  company: string;
-  role: string;
-  period: string;
-  description: string;
-  details: readonly string[];
-  note?: string;
-}>;
+import { ArrowUpRight } from "lucide-react";
 
 type ExperienceSectionProps = {
   eyebrow: string;
   title: string;
   description: string;
-  items: readonly ExperienceItem[];
+  items: readonly Experience[];
 };
 
 export function ExperienceSection({ eyebrow, title, description, items }: ExperienceSectionProps) {
