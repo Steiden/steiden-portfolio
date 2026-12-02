@@ -149,7 +149,8 @@
   },
   "footer": {
     "copyright": "© {year} Steiden",
-    "credit": "Designed & developed by Steiden"
+    "credit": "Designed & developed by Steiden",
+    "socialLabel": "Social links"
   },
   "metadata": {
     "title": "Steiden — Frontend Developer",
