@@ -19,7 +19,7 @@ export function HeroSection({ availability, greeting, title, description, projec
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_76%_44%,rgba(113,103,248,0.12),transparent_42%)]" />
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-2 lg:gap-8">
         <div className="relative z-10 max-w-[590px] motion-section">
-          <div className="border-border bg-surface/75 text-muted mb-8 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium shadow-sm transition-colors duration-200 hover:border-accent/70 hover:text-accent">
+          <div className="select-none border-border bg-surface/75 text-muted mb-8 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium shadow-sm transition-colors duration-200 hover:border-accent/70 hover:text-accent">
             <Circle size={7} className="fill-success text-success" aria-hidden="true" />{availability}
           </div>
           <p className="text-muted mb-3 text-base font-medium sm:text-lg">{greeting}</p>
