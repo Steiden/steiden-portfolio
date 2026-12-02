@@ -1,12 +1,16 @@
-export type Project = {
+export type ProjectLink = Readonly<{
+  label: string;
+  href: string;
+  kind: "github" | "demo";
+}>;
+
+export type Project = Readonly<{
   id: string;
-  slug: string;
   title: string;
+  category: string;
   description: string;
-  content: string[];
-  technologies: string[];
-  image: string;
-  githubUrl?: string;
-  demoUrl?: string;
-  featured: boolean;
-};
+  role: string;
+  technologies: readonly string[];
+  image: string | null;
+  links?: readonly ProjectLink[];
+}>;
