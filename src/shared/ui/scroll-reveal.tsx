@@ -18,7 +18,7 @@ export function ScrollReveal({ children, delay = 0 }: ScrollRevealProps) {
       viewport={{ once: true, amount: 0.16 }}
       transition={{
         duration: 0.48,
-        ease: [0.22, 1, 0.36, 1],
+        ease: "easeOut",
         delay: shouldReduceMotion ? 0 : delay,
       }}
     >
