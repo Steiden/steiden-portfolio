@@ -1,1 +1,1 @@
-This slice/widget will be implemented in a later approved iteration.
+Contact section: project invitation and links to Telegram, VK, and email.
