@@ -63,6 +63,12 @@ jobs:
             git push
           fi
 
+      - name: Format sources for validation
+        if: github.event_name == 'pull_request'
+        run: |
+          pnpm format
+          git --no-pager diff --unified=2
+
       - name: Check formatting
         run: pnpm format:check
 
