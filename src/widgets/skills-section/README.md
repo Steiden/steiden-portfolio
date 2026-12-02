@@ -1,1 +1,1 @@
-This slice/widget will be implemented in a later approved iteration.
+Skills section: localized technology groups for Frontend, Backend, and Tools & Testing.
