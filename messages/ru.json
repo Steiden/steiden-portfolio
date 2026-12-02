@@ -11,7 +11,8 @@
     "toggleTheme": "Переключить тему",
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",
-    "skills": "Навыки"
+    "skills": "Навыки",
+    "skipToContent": "Перейти к содержимому"
   },
   "hero": {
     "availability": "Открыт к предложениям",
