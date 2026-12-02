@@ -34,6 +34,8 @@ export function SiteHeader() {
   const { resolvedTheme, setTheme } = useTheme();
   const headerRef = useRef<HTMLElement>(null);
   const languageRef = useRef<HTMLDivElement>(null);
+  const languageButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
 
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -52,6 +54,8 @@ export function SiteHeader() {
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (isLanguageOpen) languageButtonRef.current?.focus();
+        if (isMobileOpen) mobileToggleRef.current?.focus();
         setIsLanguageOpen(false);
         setIsMobileOpen(false);
       }
@@ -132,8 +136,9 @@ export function SiteHeader() {
               type="button"
               onClick={() => setIsLanguageOpen((isOpen) => !isOpen)}
               aria-label={t("changeLanguage")}
+              ref={languageButtonRef}
               aria-expanded={isLanguageOpen}
-              aria-controls="language-options"
+              aria-controls={isLanguageOpen ? "language-options" : undefined}
               className="text-muted hover:bg-accent-soft hover:text-accent inline-flex h-11 items-center gap-2 rounded-full px-3 text-sm transition-all duration-200 focus-visible:bg-accent-soft"
             >
               <Globe2 size={16} aria-hidden="true" />
@@ -149,7 +154,7 @@ export function SiteHeader() {
                     key={item.code}
                     type="button"
                     onClick={() => changeLocale(item.code)}
-                    className={`hover:bg-background-secondary block w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${locale === item.code ? "text-accent" : "text-muted"}`}
+                    className={`hover:bg-background-secondary block min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${locale === item.code ? "text-accent" : "text-muted"}`}
                     aria-current={locale === item.code ? "true" : undefined}
                   >
                     {item.label}
@@ -184,10 +189,11 @@ export function SiteHeader() {
 
         <button
           type="button"
+          ref={mobileToggleRef}
           onClick={() => setIsMobileOpen((isOpen) => !isOpen)}
           aria-label={isMobileOpen ? t("closeMenu") : t("openMenu")}
           aria-expanded={isMobileOpen}
-          aria-controls="mobile-navigation"
+          aria-controls={isMobileOpen ? "mobile-navigation" : undefined}
           className="text-foreground hover:bg-accent-soft hover:text-accent inline-flex size-11 items-center justify-center rounded-full transition-colors focus-visible:bg-accent-soft lg:hidden"
         >
           {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -215,7 +221,7 @@ export function SiteHeader() {
                   key={item.code}
                   type="button"
                   onClick={() => changeLocale(item.code)}
-                  className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent-soft ${locale === item.code ? "bg-accent-soft text-accent" : "text-muted hover:text-accent"}`}
+                  className={`min-h-11 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent-soft ${locale === item.code ? "bg-accent-soft text-accent" : "text-muted hover:text-accent"}`}
                 >
                   {item.label}
                 </button>
