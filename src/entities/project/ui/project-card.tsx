@@ -10,7 +10,7 @@ type ProjectCardProps = {
 export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
   return (
     <article className="group min-w-0">
-      <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-background-secondary">
+      <div className="border-border bg-background-secondary relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl border">
         {project.image ? (
           <Image
             src={project.image}
@@ -21,8 +21,8 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_45%,rgba(113,103,248,0.18),transparent_58%)]">
-            <div className="absolute inset-[8%] rounded-[1.4rem] border border-accent/10" />
-            <div className="relative flex flex-col items-center gap-3 text-muted">
+            <div className="border-accent/10 absolute inset-[8%] rounded-[1.4rem] border" />
+            <div className="text-muted relative flex flex-col items-center gap-3">
               <ImageIcon size={28} strokeWidth={1.25} aria-hidden="true" />
               <span className="font-mono text-xs tracking-[0.18em]">
                 {project.title.toUpperCase()}
@@ -32,14 +32,14 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-        <span className="font-mono uppercase tracking-[0.12em]">{project.category}</span>
-        <span aria-hidden="true" className="size-1 rounded-full bg-accent" />
+      <div className="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+        <span className="font-mono tracking-[0.12em] uppercase">{project.category}</span>
+        <span aria-hidden="true" className="bg-accent size-1 rounded-full" />
         <span>{project.role}</span>
       </div>
 
       <div className="mt-3 flex items-start justify-between gap-4">
-        <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+        <h3 className="text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
           {project.title}
         </h3>
         {project.links?.length ? (
@@ -54,7 +54,7 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${link.label}: ${project.title}`}
-                  className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                  className="border-border text-muted hover:border-accent/50 hover:text-accent inline-flex size-9 items-center justify-center rounded-full border transition-colors"
                 >
                   <Icon size={16} aria-hidden="true" />
                 </a>
@@ -64,11 +64,9 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
         ) : null}
       </div>
 
-      <p className="mt-3 max-w-[620px] text-sm leading-7 text-muted">
-        {project.description}
-      </p>
+      <p className="text-muted mt-3 max-w-[620px] text-sm leading-7">{project.description}</p>
 
-      <p className="mt-4 text-xs text-muted">
+      <p className="text-muted mt-4 text-xs">
         <span className="sr-only">{roleLabel}: </span>
         {project.technologies.join(" · ")}
       </p>
