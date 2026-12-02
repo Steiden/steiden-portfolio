@@ -1,3 +1,5 @@
+import type { Experience } from "@/entities/experience";
+import type { SkillGroup } from "@/entities/skill";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getProjects } from "@/entities/project";
 import { AboutSection } from "@/widgets/about-section";
@@ -59,21 +61,13 @@ export default async function HomePage({ params }: HomePageProps) {
           eyebrow={skills("eyebrow")}
           title={skills("title")}
           description={skills("description")}
-          groups={skills.raw("groups") as { title: string; technologies: string[] }[]}
+          groups={skills.raw("groups") as SkillGroup[]}
         />
         <ExperienceSection
           eyebrow={experience("eyebrow")}
           title={experience("title")}
           description={experience("description")}
-          items={experience.raw("items") as {
-            id: string;
-            company: string;
-            role: string;
-            period: string;
-            description: string;
-            details: string[];
-            note?: string;
-          }[]}
+          items={experience.raw("items") as Experience[]}
         />
         <ContactSection
           eyebrow={contact("eyebrow")}
