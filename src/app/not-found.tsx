@@ -8,6 +8,8 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
+    <>
+    <a className="skip-link" href="#main-content">Перейти к содержимому</a>
     <main
       id="main-content"
       aria-labelledby="global-not-found-title"
@@ -47,5 +49,6 @@ export default function GlobalNotFound() {
         </div>
       </section>
     </main>
+    </>
   );
 }
