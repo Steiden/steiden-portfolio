@@ -25,7 +25,9 @@
     "eyebrow": "SELECTED WORK",
     "title": "Projects I've worked on",
     "description": "Practical experience building, maintaining, and improving web applications.",
-    "technologiesLabel": "Technologies"
+    "technologiesLabel": "Technologies",
+    "label": "PROJECT",
+    "placeholder": "The detailed project page is not available yet."
   },
   "notFound": {
     "title": "Page not found",
