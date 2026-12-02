@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, Globe2, Menu, Moon, Sun, X } from "lucide-react";
@@ -144,11 +145,18 @@ export function SiteHeader() {
               <Globe2 size={16} aria-hidden="true" />
               <span>{locale.toUpperCase()}</span>
             </button>
-            {isLanguageOpen && (
-              <div id="language-options"
+            <AnimatePresence>
+              {isLanguageOpen && (
+              <motion.div
+                id="language-options"
                 role="group"
                 aria-label={t("changeLanguage")}
-                className="border-border bg-surface absolute top-full right-0 mt-2 min-w-24 origin-top-right animate-dropdown rounded-xl border p-1 shadow-xl">
+                initial={{ opacity: 0, y: -7, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -5, scale: 0.97 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                style={{ transformOrigin: "top right" }}
+                className="border-border bg-surface absolute top-full right-0 mt-2 min-w-24 rounded-xl border p-1 shadow-xl">
                 {locales.map((item) => (
                   <button
                     key={item.code}
@@ -160,8 +168,9 @@ export function SiteHeader() {
                     {item.label}
                   </button>
                 ))}
-              </div>
-            )}
+              </motion.div>
+              )}
+            </AnimatePresence>
           </div>
           <button
             type="button"
@@ -200,8 +209,14 @@ export function SiteHeader() {
         </button>
       </div>
 
+      <AnimatePresence>
       {isMobileOpen && (
-        <div className="border-border bg-background animate-dropdown border-t px-5 py-5 lg:hidden">
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.22, ease: "easeInOut" }}
+          className="border-border bg-background overflow-hidden border-t px-5 py-5 lg:hidden">
           <nav id="mobile-navigation" aria-label={t("ariaLabel")} className="mx-auto flex max-w-[1200px] flex-col gap-1">
             {navigationItems.map((item) => (
               <a
@@ -239,8 +254,9 @@ export function SiteHeader() {
               </span>
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </header>
   );
 }
