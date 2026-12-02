@@ -1,1 +1,1 @@
-export type { Skill } from "./model/types";
+export type { Skill, SkillGroup } from "./model/types";
