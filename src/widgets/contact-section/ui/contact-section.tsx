@@ -1,3 +1,4 @@
+import { contactLinks } from "@/shared/config/contacts";
 import { ArrowUpRight, Mail, Send } from "lucide-react";
 
 type ContactSectionProps = {
@@ -27,9 +28,9 @@ export function ContactSection({ eyebrow, title, description, name, buttonLabel,
             {buttonLabel}<ArrowUpRight size={16} aria-hidden="true" />
           </summary>
           <div className="border-border bg-surface absolute bottom-full left-1/2 z-10 mb-3 flex min-w-52 -translate-x-1/2 flex-col gap-1 rounded-2xl border p-2 text-left shadow-2xl">
-            <a href="https://t.me/Steidenn" target="_blank" rel="noreferrer" className="text-muted hover:bg-background-secondary hover:text-foreground flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Send size={16} aria-hidden="true" />{telegramLabel}</a>
-            <a href="https://vk.com/Steiden" target="_blank" rel="noreferrer" className="text-muted hover:bg-background-secondary hover:text-foreground flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><ArrowUpRight size={16} aria-hidden="true" />{vkLabel}</a>
-            <a href="mailto:steiden@mail.ru" className="text-muted hover:bg-background-secondary hover:text-foreground flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Mail size={16} aria-hidden="true" />{emailLabel}</a>
+            <a href={contactLinks.telegram} target="_blank" rel="noreferrer" className="text-muted hover:bg-background-secondary hover:text-foreground flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Send size={16} aria-hidden="true" />{telegramLabel}</a>
+            <a href={contactLinks.vk} target="_blank" rel="noreferrer" className="text-muted hover:bg-background-secondary hover:text-foreground flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><ArrowUpRight size={16} aria-hidden="true" />{vkLabel}</a>
+            <a href={`mailto:${contactLinks.email}`} className="text-muted hover:bg-background-secondary hover:text-foreground flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Mail size={16} aria-hidden="true" />{emailLabel}</a>
           </div>
         </details>
       </div>
