@@ -10,7 +10,7 @@ type ExperienceSectionProps = {
 
 export function ExperienceSection({ eyebrow, title, description, items }: ExperienceSectionProps) {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="motion-section scroll-mt-24 px-5 py-20 sm:px-8 lg:py-[120px]">
+    <section id="experience" aria-labelledby="experience-title" className="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-[120px]">
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="mb-12 max-w-[680px]">
           <p className="mb-4 font-mono text-xs tracking-[0.18em] text-accent">{eyebrow}</p>
