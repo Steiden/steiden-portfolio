@@ -52,9 +52,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -71,30 +69,90 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-::selection {
-  background: var(--accent-soft);
-  color: var(--foreground);
-}
+::selection { background: var(--accent-soft); color: var(--foreground); }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
+/* Shared hover/focus behavior for interactive controls and technology chips. */
+.tech-badge { transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease; }
+.tech-badge:hover, .tech-badge:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+button, a, summary { transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1); }
+
+/* Scroll reveal is progressive enhancement: content remains visible in older browsers. */
+@supports (animation-timeline: view()) {
+  .motion-section {
+    animation: section-reveal both ease-out;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+}
+@keyframes section-reveal {
+  from { opacity: 0.35; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(7px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-dropdown { animation: dropdown-in 160ms ease-out both; }
+
+.hero-glow { animation: glow-breathe 7s ease-in-out infinite alternate; }
+.hero-orbit-one { animation: orbit-drift 18s linear infinite; }
+.hero-orbit-two { animation: orbit-drift 22s linear infinite reverse; }
+.hero-orbit-three { animation: orbit-drift 15s ease-in-out infinite alternate; }
+.hero-core { animation: core-float 6s ease-in-out infinite; }
+.hero-core-light { animation: light-pulse 3s ease-in-out infinite; }
+.hero-particle-one { animation: particle-float 5s ease-in-out infinite; }
+.hero-particle-two { animation: particle-float 6.5s ease-in-out infinite reverse; }
+@keyframes glow-breathe { from { opacity: .65; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes orbit-drift { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes core-float { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+@keyframes light-pulse { 0%, 100% { opacity: .7; box-shadow: 0 0 16px rgba(83,216,245,.55); } 50% { opacity: 1; box-shadow: 0 0 30px rgba(83,216,245,1); } }
+@keyframes particle-float { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(8px,-14px,0); } }
+
+.mouse-icon {
+  position: relative;
+  display: block;
+  width: 21px;
+  height: 32px;
+  border: 1.5px solid currentColor;
+  border-radius: 12px;
+}
+.mouse-icon span {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+  animation: mouse-wheel 1.5s ease-in-out infinite;
+}
+@keyframes mouse-wheel {
+  0% { opacity: 0; transform: translate(-50%, -2px); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 8px); }
+}
+
+.contact-wave-top { animation: wave-shift 13s ease-in-out infinite alternate; }
+.contact-wave-bottom { animation: wave-shift 16s ease-in-out infinite alternate-reverse; }
+.contact-glow { animation: glow-breathe 9s ease-in-out infinite alternate; }
+@keyframes wave-shift { from { transform: translate3d(-1%, 0, 0) rotate(-8deg); } to { transform: translate3d(2%, 10px, 0) rotate(-5deg); } }
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
