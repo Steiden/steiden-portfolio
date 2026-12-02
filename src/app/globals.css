@@ -124,17 +124,50 @@ button:disabled { cursor: not-allowed; }
 }
 button, a, summary { transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1); }
 
-/* Scroll reveal is progressive enhancement: content remains visible in older browsers. */
-@supports (animation-timeline: view()) {
-  .motion-section {
-    animation: section-reveal 1s both ease-out;
-    animation-timeline: view();
-    animation-range: entry 0% entry 32%;
-  }
+/* A neutral graphite spotlight subtly travels with the document scroll. */
+.scroll-ambient-light {
+  position: fixed;
+  z-index: -1;
+  top: 24vh;
+  left: 0;
+  right: 0;
+  width: min(88vw, 1080px);
+  height: min(58vw, 560px);
+  margin-inline: auto;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgb(91 96 111 / 10%) 0%, rgb(91 96 111 / 4%) 38%, transparent 72%);
+  filter: blur(48px);
+  opacity: .8;
 }
-@keyframes section-reveal {
-  from { opacity: 0.35; transform: translateY(28px); }
-  to { opacity: 1; transform: translateY(0); }
+.dark .scroll-ambient-light {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgb(157 160 177 / 10%) 0%, rgb(115 120 140 / 4%) 40%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+/* Hero artwork uses only a restrained vertical drift; no pointer parallax. */
+.hero-art-aura {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgb(151 102 181 / 16%), transparent 58%),
+    radial-gradient(ellipse at 68% 66%, rgb(83 216 245 / 8%), transparent 48%);
+  filter: blur(48px);
+  opacity: .9;
+}
+.hero-art-float {
+  animation: hero-art-float 8.5s ease-in-out infinite;
+  transform: translateZ(0);
+}
+.hero-glass-object {
+  overflow: visible;
+  filter:
+    drop-shadow(0 28px 36px rgb(20 10 30 / 24%))
+    drop-shadow(0 0 34px rgb(151 91 181 / 12%));
+}
+@keyframes hero-art-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-11px); }
 }
 
 @keyframes dropdown-in {
