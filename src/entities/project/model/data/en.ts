@@ -53,7 +53,7 @@ export const projectsEn: Project[] = [
           "Contributed to the payment integration partially. The main implementation of this part was handled by my colleague.",
       },
     ],
-    image: null
+    image: null,
   },
   {
     id: "machinestore",
@@ -91,6 +91,6 @@ export const projectsEn: Project[] = [
           "Handled minor PHP tasks and fixes while working with the existing MODX Revolution CMS.",
       },
     ],
-    image: null
+    image: null,
   },
 ];

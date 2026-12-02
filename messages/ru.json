@@ -22,12 +22,7 @@
     "projectsButton": "Проекты",
     "contactButton": "Связаться",
     "technologiesLabel": "Основной стек",
-    "technologies": [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js"
-    ],
+    "technologies": ["React", "Next.js", "TypeScript", "Node.js"],
     "scrollLabel": "Перейти к проектам"
   },
   "projects": {
@@ -84,22 +79,11 @@
       },
       {
         "title": "Backend Development",
-        "technologies": [
-          "Node.js",
-          "Express",
-          "Prisma",
-          "PostgreSQL",
-          "REST API"
-        ]
+        "technologies": ["Node.js", "Express", "Prisma", "PostgreSQL", "REST API"]
       },
       {
         "title": "Tools & Testing",
-        "technologies": [
-          "Git",
-          "Docker",
-          "Playwright",
-          "Vitest"
-        ]
+        "technologies": ["Git", "Docker", "Playwright", "Vitest"]
       }
     ]
   },

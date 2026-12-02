@@ -41,41 +41,39 @@ export default function GlobalNotFound() {
           id="main-content"
           tabIndex={-1}
           aria-labelledby="global-not-found-title"
-          className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-background px-5 py-20 text-center sm:px-8"
+          className="bg-background relative isolate flex min-h-screen items-center justify-center overflow-hidden px-5 py-20 text-center sm:px-8"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(113,103,248,0.2),transparent_48%)]"
           />
           <section className="mx-auto flex max-w-[720px] flex-col items-center">
-            <p className="font-mono text-xs tracking-[0.28em] text-accent">
-              STEIDEN / 404
-            </p>
+            <p className="text-accent font-mono text-xs tracking-[0.28em]">STEIDEN / 404</p>
             <p
               aria-hidden="true"
-              className="mt-5 select-none bg-gradient-to-b from-foreground via-foreground/75 to-accent/50 bg-clip-text text-[clamp(8rem,28vw,17rem)] leading-[0.78] font-semibold tracking-[-0.1em] text-transparent"
+              className="from-foreground via-foreground/75 to-accent/50 mt-5 bg-gradient-to-b bg-clip-text text-[clamp(8rem,28vw,17rem)] leading-[0.78] font-semibold tracking-[-0.1em] text-transparent select-none"
             >
               404
             </p>
             <h1
               id="global-not-found-title"
-              className="mt-8 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+              className="text-foreground mt-8 text-3xl font-semibold tracking-tight sm:text-4xl"
             >
               Страница не найдена
             </h1>
-            <p className="mt-4 max-w-[520px] text-base leading-7 text-muted">
+            <p className="text-muted mt-4 max-w-[520px] text-base leading-7">
               Возможно, адрес был изменён или страница больше не существует.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <a
                 href="/ru"
-                className="button-sheen inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-button px-6 text-sm font-semibold text-on-accent transition-[background-color,box-shadow] duration-300 hover:bg-accent-button-hover hover:shadow-[0_12px_34px_rgba(89,79,219,0.24)] focus-visible:outline-offset-4"
+                className="button-sheen bg-accent-button text-on-accent hover:bg-accent-button-hover inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold transition-[background-color,box-shadow] duration-300 hover:shadow-[0_12px_34px_rgba(89,79,219,0.24)] focus-visible:outline-offset-4"
               >
                 На главную <ArrowUpRight size={15} aria-hidden="true" />
               </a>
               <a
                 href="/en"
-                className="inline-flex min-h-12 items-center rounded-full border border-border bg-surface px-6 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-offset-4"
+                className="border-border bg-surface text-foreground hover:border-accent hover:text-accent inline-flex min-h-12 items-center rounded-full border px-6 text-sm font-semibold transition-colors focus-visible:outline-offset-4"
               >
                 English
               </a>

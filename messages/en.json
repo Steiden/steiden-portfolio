@@ -22,12 +22,7 @@
     "projectsButton": "Projects",
     "contactButton": "Get in touch",
     "technologiesLabel": "Core stack",
-    "technologies": [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js"
-    ],
+    "technologies": ["React", "Next.js", "TypeScript", "Node.js"],
     "scrollLabel": "Scroll to projects"
   },
   "projects": {
@@ -84,22 +79,11 @@
       },
       {
         "title": "Backend Development",
-        "technologies": [
-          "Node.js",
-          "Express",
-          "Prisma",
-          "PostgreSQL",
-          "REST API"
-        ]
+        "technologies": ["Node.js", "Express", "Prisma", "PostgreSQL", "REST API"]
       },
       {
         "title": "Tools & Testing",
-        "technologies": [
-          "Git",
-          "Docker",
-          "Playwright",
-          "Vitest"
-        ]
+        "technologies": ["Git", "Docker", "Playwright", "Vitest"]
       }
     ]
   },

@@ -38,36 +38,36 @@ export function HeroSection({
 
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-2 lg:gap-8">
         <div className="relative z-10 max-w-[590px]">
-          <div className="mb-8 inline-flex select-none items-center gap-2.5 rounded-full border border-border bg-surface/75 px-3.5 py-2 text-xs font-medium text-muted shadow-sm transition-colors duration-200 hover:border-accent/70 hover:text-accent">
+          <div className="border-border bg-surface/75 text-muted hover:border-accent/70 hover:text-accent mb-8 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium shadow-sm transition-colors duration-200 select-none">
             <Circle size={7} className="fill-success text-success" aria-hidden="true" />
             {availability}
           </div>
 
-          <p className="mb-3 text-base font-medium text-muted sm:text-lg">{greeting}</p>
+          <p className="text-muted mb-3 text-base font-medium sm:text-lg">{greeting}</p>
 
           <h1
             id="hero-title"
-            className="max-w-[650px] text-[clamp(3.2rem,7vw,5rem)] leading-[0.98] font-semibold tracking-[-0.065em] text-foreground"
+            className="text-foreground max-w-[650px] text-[clamp(3.2rem,7vw,5rem)] leading-[0.98] font-semibold tracking-[-0.065em]"
           >
             {title}
             <span className="text-accent">.</span>
           </h1>
 
-          <p className="mt-7 max-w-[560px] text-base leading-8 text-muted sm:text-lg">
+          <p className="text-muted mt-7 max-w-[560px] text-base leading-8 sm:text-lg">
             {description}
           </p>
 
           <div className="mt-9 flex max-w-[220px] flex-col gap-3">
             <Link
               href="#projects"
-              className="button-sheen inline-flex min-h-12 items-center justify-between rounded-xl bg-accent-button px-5 text-sm font-semibold text-on-accent shadow-[0_8px_28px_rgba(89,79,219,0.16)] transition-[background-color,box-shadow] duration-300 hover:bg-accent-button-hover hover:shadow-[0_12px_34px_rgba(89,79,219,0.24)] focus-visible:outline-offset-4"
+              className="button-sheen bg-accent-button text-on-accent hover:bg-accent-button-hover inline-flex min-h-12 items-center justify-between rounded-xl px-5 text-sm font-semibold shadow-[0_8px_28px_rgba(89,79,219,0.16)] transition-[background-color,box-shadow] duration-300 hover:shadow-[0_12px_34px_rgba(89,79,219,0.24)] focus-visible:outline-offset-4"
             >
               {projectsButton}
               <ArrowDownRight size={17} aria-hidden="true" />
             </Link>
             <Link
               href="#contact"
-              className="inline-flex min-h-12 items-center justify-between rounded-xl border border-border bg-surface/70 px-5 text-sm font-semibold text-foreground transition-[border-color,color,background-color,box-shadow] duration-200 hover:border-accent hover:bg-accent-soft hover:text-accent focus-visible:outline-offset-4"
+              className="border-border bg-surface/70 text-foreground hover:border-accent hover:bg-accent-soft hover:text-accent inline-flex min-h-12 items-center justify-between rounded-xl border px-5 text-sm font-semibold transition-[border-color,color,background-color,box-shadow] duration-200 focus-visible:outline-offset-4"
             >
               {contactButton}
               <ArrowUpRight size={17} aria-hidden="true" />
@@ -75,14 +75,14 @@ export function HeroSection({
           </div>
 
           <div className="mt-8">
-            <p className="mb-3 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
+            <p className="text-muted mb-3 font-mono text-[11px] tracking-[0.14em] uppercase">
               {technologiesLabel}
             </p>
             <ul aria-label={technologiesLabel} className="flex flex-wrap gap-2">
               {technologies.map((technology) => (
                 <li
                   key={technology}
-                  className="tech-badge rounded-full border border-border bg-surface/75 px-3 py-1.5 text-xs font-medium text-muted transition-colors duration-200"
+                  className="tech-badge border-border bg-surface/75 text-muted rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-200"
                 >
                   {technology}
                 </li>
@@ -96,7 +96,7 @@ export function HeroSection({
 
       <a
         href="#projects"
-        className="scroll-cue absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-full px-3 py-2 text-muted transition-colors hover:text-accent focus-visible:text-accent"
+        className="scroll-cue text-muted hover:text-accent focus-visible:text-accent absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-full px-3 py-2 transition-colors"
         aria-label={scrollLabel}
       >
         <span className="mouse-icon" aria-hidden="true" />

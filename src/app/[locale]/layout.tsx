@@ -118,10 +118,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   // Позволяет next-intl заранее подготовить локализованные статические страницы.
   setRequestLocale(locale);
-  const [messages, navigation] = await Promise.all([
-    getMessages(),
-    getTranslations("navigation"),
-  ]);
+  const [messages, navigation] = await Promise.all([getMessages(), getTranslations("navigation")]);
 
   return (
     <html lang={locale} suppressHydrationWarning>

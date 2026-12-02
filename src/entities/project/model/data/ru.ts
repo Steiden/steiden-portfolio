@@ -40,8 +40,7 @@ export const projectsRu: Project[] = [
       },
       {
         title: "Тестирование",
-        description:
-          "Подготовил автоматизированные проверки ключевых пользовательских сценариев.",
+        description: "Подготовил автоматизированные проверки ключевых пользовательских сценариев.",
         bullets: [
           "Проверки авторизации и отдельных маршрутов.",
           "Unit, Integration и E2E-тесты.",
@@ -54,7 +53,7 @@ export const projectsRu: Project[] = [
           "Участвовал в работе над платёжной интеграцией частично. Основную реализацию этой части выполнял коллега.",
       },
     ],
-    image: null
+    image: null,
   },
   {
     id: "machinestore",
@@ -92,6 +91,6 @@ export const projectsRu: Project[] = [
           "Выполнял небольшие задачи и исправления на PHP, работал с существующей CMS на базе MODX Revolution.",
       },
     ],
-    image: null
+    image: null,
   },
 ];
