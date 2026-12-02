@@ -4,6 +4,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/app/providers/theme-provider";
 import { routing } from "@/shared/config/i18n/routing";
+import { Analytics } from "@vercel/analytics/next"
 import type { Locale } from "@/shared/config/i18n/routing";
 import "@/app/globals.css";
 
@@ -50,6 +51,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>
+        <Analytics />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>{children}</ThemeProvider>
         </NextIntlClientProvider>
