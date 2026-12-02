@@ -35,7 +35,11 @@ export function ProjectSection({
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
           {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} technologiesLabel={technologiesLabel} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              technologiesLabel={technologiesLabel}
+            />
           ))}
         </div>
       </div>
