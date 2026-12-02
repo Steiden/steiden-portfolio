@@ -18,6 +18,7 @@ type ContactSectionProps = {
 export function ContactSection({ eyebrow, title, description, name, buttonLabel, telegramLabel, vkLabel, emailLabel }: ContactSectionProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   // The contact menu dismisses on outside click and Escape, just like the header menu.
   useEffect(() => {
@@ -27,7 +28,10 @@ export function ContactSection({ eyebrow, title, description, name, buttonLabel,
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape" && isOpen) {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -48,7 +52,7 @@ export function ContactSection({ eyebrow, title, description, name, buttonLabel,
         <p className="mt-5 max-w-[560px] text-base leading-7 text-white/65 sm:text-lg">{description}</p>
         <p className="mt-9 font-mono text-2xl font-semibold tracking-tight text-white sm:text-3xl">{name}<span className="text-cyan">.</span></p>
         <div ref={dropdownRef} className="relative mt-8">
-          <button type="button" aria-expanded={isOpen} aria-controls="contact-menu" onClick={() => setIsOpen((open) => !open)} className="inline-flex min-h-12 items-center gap-3 button-sheen rounded-full bg-white px-6 text-sm font-semibold text-[#171927] transition-[background-color,box-shadow] duration-300 hover:bg-[#f2f0ff] hover:shadow-[0_10px_30px_rgba(255,255,255,0.16)] focus-visible:outline-offset-4">
+          <button type="button" ref={triggerRef} aria-expanded={isOpen} aria-controls={isOpen ? "contact-menu" : undefined} onClick={() => setIsOpen((open) => !open)} className="inline-flex min-h-12 items-center gap-3 button-sheen rounded-full bg-white px-6 text-sm font-semibold text-[#171927] transition-[background-color,box-shadow] duration-300 hover:bg-[#f2f0ff] hover:shadow-[0_10px_30px_rgba(255,255,255,0.16)] focus-visible:outline-offset-4">
             {buttonLabel}<ArrowUpRight size={16} aria-hidden="true" className={`transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} />
           </button>
           {isOpen && (
