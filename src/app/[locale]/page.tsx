@@ -14,7 +14,15 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <main>
-      <HeroSection eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <HeroSection
+        availability={t("availability")}
+        greeting={t("greeting")}
+        title={t("title")}
+        description={t("description")}
+        projectsButton={t("projectsButton")}
+        contactButton={t("contactButton")}
+        technologies={t("technologies")}
+      />
     </main>
   );
 }
