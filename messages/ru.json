@@ -26,7 +26,8 @@
       "Next.js",
       "TypeScript",
       "Node.js"
-    ]
+    ],
+    "scrollLabel": "Ниже"
   },
   "projects": {
     "eyebrow": "ИЗБРАННЫЕ ПРОЕКТЫ",
