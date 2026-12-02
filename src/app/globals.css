@@ -132,20 +132,20 @@ button, a, summary { transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1
   top: 24vh;
   left: 0;
   right: 0;
-  width: min(88vw, 1080px);
-  height: min(58vw, 560px);
+  width: min(70vw, 820px);
+  height: min(42vw, 380px);
   margin-inline: auto;
   border-radius: 50%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(91 96 111 / 10%) 0%, rgb(91 96 111 / 4%) 38%, transparent 72%);
+    radial-gradient(ellipse at 50% 50%, rgb(91 96 111 / 8%) 0%, rgb(91 96 111 / 3%) 38%, transparent 72%);
   filter: blur(48px);
   opacity: .8;
   will-change: transform;
 }
 .dark .scroll-ambient-light {
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(157 160 177 / 10%) 0%, rgb(115 120 140 / 4%) 40%, transparent 72%);
+    radial-gradient(ellipse at 50% 50%, rgb(157 160 177 / 8%) 0%, rgb(115 120 140 / 3%) 40%, transparent 72%);
   mix-blend-mode: screen;
 }
 
