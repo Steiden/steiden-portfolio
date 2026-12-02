@@ -46,7 +46,10 @@ export function AboutSection({
 
           <div className="divide-border divide-y">
             {focusAreas.map((area, index) => (
-              <article key={area.title} className="grid grid-cols-[44px_1fr] gap-4 py-6 first:pt-0 last:pb-0">
+              <article
+                key={area.title}
+                className="grid grid-cols-[44px_1fr] gap-4 py-6 first:pt-0 last:pb-0"
+              >
                 <span className="text-accent pt-1 font-mono text-xs tabular-nums">
                   0{index + 1}
                 </span>
