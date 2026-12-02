@@ -13,11 +13,20 @@ export function ScrollReveal({ children, delay = 0 }: ScrollRevealProps) {
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
+      initial={
+        shouldReduceMotion
+          ? false
+          : { opacity: 0, y: 36, filter: "blur(4px)" }
+      }
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      // Trigger after a section is meaningfully inside the viewport, not at its first pixel.
+      viewport={{
+        once: true,
+        amount: 0.28,
+        margin: "0px 0px -14% 0px",
+      }}
       transition={{
-        duration: 0.48,
+        duration: 0.72,
         ease: "easeOut",
         delay: shouldReduceMotion ? 0 : delay,
       }}
