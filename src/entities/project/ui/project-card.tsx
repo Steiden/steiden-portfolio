@@ -4,10 +4,9 @@ import type { Project } from "../model/types";
 
 type ProjectCardProps = {
   project: Project;
-  roleLabel: string;
 };
 
-export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="group min-w-0">
       <div className="border-border bg-background-secondary relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl border">
@@ -35,7 +34,7 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
       <div className="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span className="font-mono tracking-[0.12em] uppercase">{project.category}</span>
         <span aria-hidden="true" className="bg-accent size-1 rounded-full" />
-        <span>{roleLabel}: {project.role}</span>
+        <span>{project.role}</span>
       </div>
 
       <div className="mt-3 flex items-start justify-between gap-4">
