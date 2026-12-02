@@ -6,7 +6,7 @@ export default function GlobalNotFound() {
     <>
       <a className="skip-link" href="#main-content">
         Перейти к содержимому
-      </Link>
+      </a>
       <main
         id="main-content"
         tabIndex={-1}
@@ -41,13 +41,13 @@ export default function GlobalNotFound() {
             Возможно, адрес был изменён или страница больше не существует.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a
+            <Link
               href="/ru"
               className="button-sheen bg-accent-button text-on-accent hover:bg-accent-button-hover inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold transition-[background-color,box-shadow] duration-300 hover:shadow-[0_12px_34px_rgba(89,79,219,0.24)] focus-visible:outline-offset-4"
             >
               На главную <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
-            <a
+            <Link
               href="/en"
               className="border-border bg-surface text-foreground hover:border-accent hover:text-accent inline-flex min-h-12 items-center rounded-full border px-6 text-sm font-semibold transition-colors focus-visible:outline-offset-4"
             >
