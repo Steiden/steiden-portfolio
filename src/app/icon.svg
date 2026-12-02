@@ -1,17 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="mark" x1="13" y1="13" x2="53" y2="53" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#B9B0FF"/>
-      <stop offset=".48" stop-color="#7167F8"/>
-      <stop offset="1" stop-color="#53D8F5"/>
+    <linearGradient id="steiden-mark" x1="13" y1="13" x2="53" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7167F8" />
+      <stop offset=".52" stop-color="#A78BFA" />
+      <stop offset="1" stop-color="#53D8F5" />
     </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(32 34 -35 33 17 10)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7167F8" stop-opacity=".4"/>
-      <stop offset="1" stop-color="#7167F8" stop-opacity="0"/>
-    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="#10121D"/>
-  <rect width="64" height="64" rx="18" fill="url(#glow)"/>
-  <path d="M45.2 19.5c-3.5-3.1-7.8-4.7-13.1-4.7-8.7 0-14.8 4.3-14.8 10.6 0 6.2 5.5 8.5 13.8 10.2 7 1.5 8.9 2.5 8.9 5.4 0 3.2-3.3 5.1-8.1 5.1-5.4 0-9.6-1.7-13.5-5.5l-5.6 5.6c4.6 4.6 11.3 7.1 18.8 7.1 9.6 0 16.1-4.6 16.1-11.6 0-6.5-5.3-8.9-13.6-10.7-7-1.5-9.1-2.4-9.1-5.2 0-2.5 2.9-4.3 7.1-4.3 4.3 0 8.1 1.5 11.3 4.3l5.8-6.3Z" fill="url(#mark)"/>
-  <circle cx="49.5" cy="13.5" r="3.5" fill="#53D8F5"/>
+  <path
+    d="M46 17C41 13 35 12 29 13C20 14 15 19 15 26C15 33 21 36 30 39C39 42 48 45 48 52C48 58 42 61 34 61C27 61 20 58 15 53"
+    stroke="url(#steiden-mark)"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>
