@@ -34,7 +34,6 @@ export default async function HomePage({ params }: HomePageProps) {
         eyebrow={projects("eyebrow")}
         title={projects("title")}
         description={projects("description")}
-        roleLabel={projects("roleLabel")}
         projects={getProjects(typedLocale)}
       />
     </main>
