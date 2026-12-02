@@ -13,9 +13,13 @@
     "closeMenu": "Закрыть меню"
   },
   "hero": {
-    "eyebrow": "ПОРТФОЛИО · FRONTEND DEVELOPER",
-    "title": "Создаю современные цифровые продукты.",
-    "description": "Frontend-разработчик с навыками Backend. Проектирую интерфейсы, разрабатываю веб-приложения и уделяю внимание качеству реализации."
+    "availability": "Открыт к предложениям",
+    "greeting": "Привет, я Даниил",
+    "title": "Frontend Developer",
+    "description": "Разрабатываю современные и функциональные веб-интерфейсы на React и Next.js. Уделяю внимание архитектуре, удобству использования и качеству реализации. Также работаю с серверной логикой и базами данных.",
+    "projectsButton": "Проекты",
+    "contactButton": "Связаться",
+    "technologies": "React · Next.js · TypeScript · Node.js"
   },
   "projects": {
     "label": "ПРОЕКТ",
