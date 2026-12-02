@@ -1,8 +1,6 @@
 import type { Experience } from "@/entities/experience";
 import { ArrowUpRight } from "lucide-react";
 
-import { ArrowUpRight } from "lucide-react";
-
 type ExperienceSectionProps = {
   eyebrow: string;
   title: string;
