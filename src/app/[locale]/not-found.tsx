@@ -13,6 +13,7 @@ export default async function NotFound() {
     <>
       <main
         id="main-content"
+        tabIndex={-1}
         aria-labelledby="not-found-title"
         className="relative isolate flex min-h-[calc(100svh-76px)] items-center justify-center overflow-hidden px-5 py-20 sm:px-8"
       >
