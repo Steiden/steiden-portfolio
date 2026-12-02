@@ -11,6 +11,8 @@ export default function GlobalNotFound() {
         aria-labelledby="global-not-found-title"
         className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-background px-5 py-20 text-center sm:px-8"
       >
+        <title>404 — Страница не найдена | Steiden</title>
+        <meta name="description" content="Запрошенная страница не найдена. Вернитесь на главную страницу портфолио Steiden." />
         <meta name="robots" content="noindex, nofollow" />
         <div
           aria-hidden="true"
