@@ -4,9 +4,10 @@ import type { Project } from "../model/types";
 
 type ProjectCardProps = {
   project: Project;
+  technologiesLabel: string;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, technologiesLabel }: ProjectCardProps) {
   return (
     <article className="group min-w-0">
       <div className="border-border bg-background-secondary relative mb-6 aspect-[16/10] overflow-hidden rounded-2xl border">
@@ -66,6 +67,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <p className="text-muted mt-3 max-w-[620px] text-sm leading-7">{project.description}</p>
 
       <p className="text-muted mt-4 text-xs">
+        <span className="sr-only">{technologiesLabel}: </span>
         {project.technologies.join(" · ")}
       </p>
     </article>
