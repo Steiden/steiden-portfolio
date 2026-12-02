@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <main className="px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+      <main id="main-content" className="px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <article className="mx-auto w-full max-w-[1000px]">
           <Link
             href="/#projects"
