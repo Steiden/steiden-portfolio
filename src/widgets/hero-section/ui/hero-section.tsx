@@ -37,7 +37,7 @@ export function HeroSection({
       />
 
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-2 lg:gap-8">
-        <div className="relative z-10 max-w-[590px] motion-section">
+        <div className="relative z-10 max-w-[590px]">
           <div className="mb-8 inline-flex select-none items-center gap-2.5 rounded-full border border-border bg-surface/75 px-3.5 py-2 text-xs font-medium text-muted shadow-sm transition-colors duration-200 hover:border-accent/70 hover:text-accent">
             <Circle size={7} className="fill-success text-success" aria-hidden="true" />
             {availability}
