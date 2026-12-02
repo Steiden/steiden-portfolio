@@ -36,6 +36,21 @@ jobs:
           fi
 
       # Keep dependency resolution reproducible for later runs.
+      # Temporary PR formatting pass; removed after the branch has a clean Prettier baseline.
+      - name: Format pull request branch
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git checkout -B "${GITHUB_HEAD_REF}" "origin/${GITHUB_HEAD_REF}"
+          pnpm format
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "style: format recent portfolio updates"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+
       - name: Commit generated lockfile
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
