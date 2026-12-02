@@ -23,16 +23,14 @@ export function ProjectSection({
     >
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="mb-12 max-w-[680px]">
-          <p className="mb-4 font-mono text-xs tracking-[0.18em] text-accent">
-            {eyebrow}
-          </p>
+          <p className="text-accent mb-4 font-mono text-xs tracking-[0.18em]">{eyebrow}</p>
           <h2
             id="projects-title"
-            className="text-3xl leading-tight font-semibold tracking-[-0.045em] text-foreground sm:text-4xl"
+            className="text-foreground text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl"
           >
             {title}
           </h2>
-          <p className="mt-4 text-base leading-7 text-muted">{description}</p>
+          <p className="text-muted mt-4 text-base leading-7">{description}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
