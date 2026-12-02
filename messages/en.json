@@ -19,7 +19,8 @@
     "description": "I build modern and functional web interfaces with React and Next.js. I focus on architecture, usability, and code quality. I also work with backend logic and databases.",
     "projectsButton": "Projects",
     "contactButton": "Get in touch",
-    "technologies": "React · Next.js · TypeScript · Node.js"
+    "technologiesLabel": "Core stack",
+    "technologies": ["React", "Next.js", "TypeScript", "Node.js"]
   },
   "projects": {
     "eyebrow": "SELECTED WORK",
@@ -28,6 +29,29 @@
     "technologiesLabel": "Technologies",
     "label": "PROJECT",
     "placeholder": "The detailed project page is not available yet."
+  },
+  "about": {
+    "eyebrow": "A LITTLE ABOUT ME",
+    "title": "About me",
+    "paragraphs": [
+      "I'm a web developer focused primarily on frontend development with React and Next.js.",
+      "I enjoy turning ideas and designs into working interfaces, exploring how projects are built, and finding practical solutions to different challenges. I care about more than just how an application looks — I also pay attention to its structure, functionality, and overall user experience.",
+      "I also work with backend technologies such as Node.js, Express, and databases. I like understanding how an application works as a whole and being able to contribute to different parts of it."
+    ],
+    "focusAreas": [
+      {
+        "title": "Frontend Development",
+        "description": "Building interfaces with React and Next.js, working with components, responsive layouts, and usability."
+      },
+      {
+        "title": "Backend Development",
+        "description": "Working with server-side logic, REST APIs, and databases when a task requires it."
+      },
+      {
+        "title": "Testing & Quality",
+        "description": "Unit, integration, and E2E testing, with a focus on application reliability and maintainability."
+      }
+    ]
   },
   "notFound": {
     "title": "Page not found",
