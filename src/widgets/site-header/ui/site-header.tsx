@@ -175,7 +175,7 @@ export function SiteHeader() {
           </button>
           <a
             href="#contact"
-            className="bg-accent-button text-on-accent hover:bg-accent-button-hover ml-2 inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-all duration-200 button-sheen hover:shadow-[0_8px_24px_rgba(89,79,219,0.22)] focus-visible:outline-offset-4"
+            className="bg-accent-button text-on-accent hover:bg-accent-button-hover button-sheen ml-2 inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-all duration-200 button-sheen hover:shadow-[0_8px_24px_rgba(89,79,219,0.22)] focus-visible:outline-offset-4"
           >
             {t("contactButton")}
             <ArrowUpRight size={15} aria-hidden="true" />
