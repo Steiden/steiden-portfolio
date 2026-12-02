@@ -38,6 +38,32 @@ export async function generateMetadata({ params }: MetadataProps): Promise<Metad
   const description = t("description");
 
   return {
+    applicationName: "Steiden",
+    authors: [{ name: "Daniil Baldin", url: "https://steiden.ru" }],
+    creator: "Steiden",
+    publisher: "Steiden",
+    category: "technology",
+    keywords: [
+      "Steiden",
+      "Frontend Developer",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Web Development",
+      "Portfolio",
+    ],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    referrer: "strict-origin-when-cross-origin",
     title: {
       default: title,
       template: "%s | Steiden",
@@ -91,7 +117,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   // Позволяет next-intl заранее подготовить локализованные статические страницы.
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const [messages, navigation] = await Promise.all([
+    getMessages(),
+    getTranslations("navigation"),
+  ]);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -99,6 +128,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <Analytics />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
+            <a className="skip-link" href="#main-content">
+              {navigation("skipToContent")}
+            </a>
             <SiteHeader />
             {children}
           </ThemeProvider>
