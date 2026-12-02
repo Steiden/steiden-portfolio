@@ -9,6 +9,6 @@ export const getProjects = (locale: Locale) => {
   // Keep image paths shared so screenshots only need to be configured once.
   return localizedProjects.map((project) => ({
     ...project,
-    image: projectImages[project.id],
+    image: projectImages[project.id] ?? null,
   }));
 };
