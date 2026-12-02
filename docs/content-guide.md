@@ -1,10 +1,8 @@
 # Content guide
 
-- UI labels, navigation and shared interface copy: `messages/ru.json` and `messages/en.json`.
-- Project text: `src/entities/project/model/data/ru.ts` and `src/entities/project/model/data/en.ts`.
+- UI labels and all localized section copy: `messages/ru.json` and `messages/en.json`.
+- Project records: `src/entities/project/model/data/ru.ts` and `src/entities/project/model/data/en.ts`.
 - Shared screenshot paths: `src/entities/project/model/data/images.ts`.
-- Skills: `src/entities/skill/model/data.ts` (to be added).
-- Work experience: `src/entities/experience/model/data.ts` (to be added).
 
 ## Adding a project
 
@@ -13,6 +11,12 @@
 3. Set the project's path once in `src/entities/project/model/data/images.ts`, for example `/images/projects/tepay.webp`.
 4. Add GitHub or demo links to `links` only when those destinations are available.
 
-The project card reads all content from typed data. Adding or updating a project does not require editing the section component. If `image` is `null`, the card displays a styled placeholder.
+The project card reads all content from typed data. Adding or updating a project does not require editing the section component. If its image path is `null`, the card displays a styled placeholder.
 
-Keep the translation key structure identical across locales. Project content should be typed and should not be embedded directly into page components.
+## Updating the portfolio content
+
+Keep the translation key structure identical in `messages/ru.json` and `messages/en.json`. Skills and experience are stored in these locale dictionaries. Update both languages together so the page remains complete after switching locales.
+
+## Contact details
+
+Contact destinations are configured in `src/widgets/contact-section/ui/contact-section.tsx`. Update the Telegram, VK, or email URLs there if the public contact accounts change.
