@@ -2,10 +2,10 @@ import { Github, Send } from "lucide-react";
 
 type SiteFooterProps = {
   copyright: string;
-  credit: string;
+  credit: string;\n  socialLabel: string;
 };
 
-export function SiteFooter({ copyright, credit }: SiteFooterProps) {
+export function SiteFooter({ copyright, credit, socialLabel }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -15,7 +15,7 @@ export function SiteFooter({ copyright, credit }: SiteFooterProps) {
           <p className="text-sm font-medium text-foreground">{copyright.replace("{year}", String(year))}</p>
           <p className="mt-1 text-xs text-muted">{credit}</p>
         </div>
-        <nav aria-label="Social links" className="flex items-center gap-2">
+        <nav aria-label={socialLabel} className="flex items-center gap-2">
           <a href="https://github.com/Steiden" target="_blank" rel="noreferrer" aria-label="GitHub" className="border-border text-muted hover:border-accent/50 hover:text-accent inline-flex size-10 items-center justify-center rounded-full border transition-colors"><Github size={17} aria-hidden="true" /></a>
           <a href="https://t.me/Steidenn" target="_blank" rel="noreferrer" aria-label="Telegram" className="border-border text-muted hover:border-accent/50 hover:text-accent inline-flex size-10 items-center justify-center rounded-full border transition-colors"><Send size={17} aria-hidden="true" /></a>
           <a href="https://vk.com/Steiden" target="_blank" rel="noreferrer" aria-label="VK" className="border-border text-muted hover:border-accent/50 hover:text-accent inline-flex size-10 items-center justify-center rounded-full border transition-colors"><span className="font-semibold">VK</span></a>
