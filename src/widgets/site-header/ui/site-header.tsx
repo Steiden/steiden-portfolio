@@ -65,7 +65,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 sm:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <div className="relative">
             <button
               type="button"
@@ -122,14 +122,14 @@ export function SiteHeader() {
           onClick={() => setIsMobileOpen((isOpen) => !isOpen)}
           aria-label={isMobileOpen ? t("closeMenu") : t("openMenu")}
           aria-expanded={isMobileOpen}
-          className="text-foreground hover:bg-surface inline-flex size-10 items-center justify-center rounded-full transition-colors sm:hidden"
+          className="text-foreground hover:bg-surface inline-flex size-10 items-center justify-center rounded-full transition-colors lg:hidden"
         >
           {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       {isMobileOpen && (
-        <div className="border-border bg-background border-t px-5 py-5 sm:hidden">
+        <div className="border-border bg-background border-t px-5 py-5 lg:hidden">
           <nav aria-label={t("ariaLabel")} className="mx-auto flex max-w-[1200px] flex-col gap-1">
             {navigationItems.map((item) => (
               <a
