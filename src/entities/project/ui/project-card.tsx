@@ -66,7 +66,9 @@ export function ProjectCard({ project, roleLabel }: ProjectCardProps) {
 
       <p className="text-muted mt-3 max-w-[620px] text-sm leading-7">{project.description}</p>
 
-      <p className="text-muted mt-4 text-xs">{project.technologies.join(" · ")}</p>
+      <p className="text-muted mt-4 text-xs">
+        {project.technologies.join(" · ")}
+      </p>
     </article>
   );
 }
