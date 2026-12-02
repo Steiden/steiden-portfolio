@@ -11,8 +11,8 @@ export function HeroArtwork() {
         <Image
           src="/images/hero/steiden-glass-object.png"
           alt=""
-          width={640}
-          height={640}
+          width={768}
+          height={653}
           sizes="(max-width: 640px) 90vw, (max-width: 1024px) 48vw, 500px"
           preload
           className="hero-glass-object relative z-10 size-full object-contain"
