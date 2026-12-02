@@ -66,8 +66,8 @@ export function ContactSection({ eyebrow, title, description, name, buttonLabel,
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 5, scale: 0.97 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              style={{ transformOrigin: "bottom center" }}
-              className="border-border bg-surface absolute bottom-full left-1/2 z-10 mb-3 flex min-w-52 origin-bottom -translate-x-1/2 flex-col gap-1 rounded-2xl border p-2 text-left shadow-2xl">
+              style={{ transformOrigin: "bottom center", x: "-50%" }}
+              className="border-border bg-surface absolute bottom-full left-1/2 z-10 mb-3 flex min-w-52 origin-bottom flex-col gap-1 rounded-2xl border p-2 text-left shadow-2xl">
               <a href={contactLinks.telegram} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)} className="text-muted hover:bg-background-secondary hover:text-accent flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Send size={16} aria-hidden="true" />{telegramLabel}</a>
               <a href={contactLinks.vk} target="_blank" rel="noreferrer" onClick={() => setIsOpen(false)} className="text-muted hover:bg-background-secondary hover:text-accent flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><MessageCircle size={16} aria-hidden="true" />{vkLabel}</a>
               <a href={`mailto:${contactLinks.email}`} onClick={() => setIsOpen(false)} className="text-muted hover:bg-background-secondary hover:text-accent flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"><Mail size={16} aria-hidden="true" />{emailLabel}</a>
