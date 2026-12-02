@@ -45,6 +45,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     notFound();
   }
 
+  const detailCount = project.details?.length ?? 0;
   const [t, footer] = await Promise.all([
     getTranslations("projects"),
     getTranslations("footer"),
@@ -109,7 +110,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.details?.map((section, index) => (
               <section key={section.title} className="grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10">
                 <p className="font-mono text-xs tabular-nums tracking-[0.14em] text-accent">
-                  0{index + 1} / {project.details?.length.toString().padStart(2, "0")}
+                  0{index + 1} / {detailCount.toString().padStart(2, "0")}
                 </p>
                 <div>
                   <h2 className="text-xl font-semibold tracking-tight text-foreground">{section.title}</h2>
