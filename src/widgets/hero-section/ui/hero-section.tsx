@@ -32,40 +32,40 @@ export function HeroSection({
 
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 lg:grid-cols-2 lg:gap-8">
         <div className="relative z-10 max-w-[590px]">
-          <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/75 px-3.5 py-2 text-xs font-medium text-muted shadow-sm">
+          <div className="border-border bg-surface/75 text-muted mb-8 inline-flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium shadow-sm">
             <Circle size={7} className="fill-success text-success" aria-hidden="true" />
             {availability}
           </div>
 
-          <p className="mb-3 text-base font-medium text-muted sm:text-lg">{greeting}</p>
+          <p className="text-muted mb-3 text-base font-medium sm:text-lg">{greeting}</p>
 
-          <h1 className="max-w-[650px] text-[clamp(3.2rem,7vw,5rem)] leading-[0.98] font-semibold tracking-[-0.065em] text-foreground">
+          <h1 className="text-foreground max-w-[650px] text-[clamp(3.2rem,7vw,5rem)] leading-[0.98] font-semibold tracking-[-0.065em]">
             {title}
             <span className="text-accent">.</span>
           </h1>
 
-          <p className="mt-7 max-w-[560px] text-base leading-8 text-muted sm:text-lg">
+          <p className="text-muted mt-7 max-w-[560px] text-base leading-8 sm:text-lg">
             {description}
           </p>
 
           <div className="mt-9 flex max-w-[220px] flex-col gap-3">
             <Link
               href="#projects"
-              className="inline-flex min-h-12 items-center justify-between rounded-xl bg-accent px-5 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(113,103,248,0.2)] transition-all hover:-translate-y-0.5 hover:bg-accent-hover"
+              className="bg-accent hover:bg-accent-hover inline-flex min-h-12 items-center justify-between rounded-xl px-5 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(113,103,248,0.2)] transition-all hover:-translate-y-0.5"
             >
               {projectsButton}
               <ArrowDownRight size={17} aria-hidden="true" />
             </Link>
             <Link
               href="#contact"
-              className="inline-flex min-h-12 items-center justify-between rounded-xl border border-border bg-surface/70 px-5 text-sm font-semibold text-foreground transition-colors hover:border-accent/60 hover:text-accent"
+              className="border-border bg-surface/70 text-foreground hover:border-accent/60 hover:text-accent inline-flex min-h-12 items-center justify-between rounded-xl border px-5 text-sm font-semibold transition-colors"
             >
               {contactButton}
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
 
-          <p className="mt-8 font-mono text-xs tracking-wide text-muted sm:text-sm">
+          <p className="text-muted mt-8 font-mono text-xs tracking-wide sm:text-sm">
             {technologies}
           </p>
         </div>
@@ -77,30 +77,30 @@ export function HeroSection({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-[10%] rounded-full border border-accent/15"
+            className="border-accent/15 absolute inset-[10%] rounded-full border"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-[20%] rotate-[-28deg] rounded-[42%] border border-cyan/20"
+            className="border-cyan/20 absolute inset-[20%] rotate-[-28deg] rounded-[42%] border"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-[25%] rotate-[32deg] rounded-[38%] border border-violet/25"
+            className="border-violet/25 absolute inset-[25%] rotate-[32deg] rounded-[38%] border"
           />
           <div
             aria-hidden="true"
             className="relative size-[48%] rounded-[34%] border border-white/10 bg-[radial-gradient(circle_at_32%_25%,rgba(167,139,250,0.9),rgba(113,103,248,0.5)_34%,rgba(16,18,29,0.92)_76%)] shadow-[inset_-18px_-22px_48px_rgba(5,7,18,0.55),0_0_90px_rgba(113,103,248,0.2)]"
           >
             <div className="absolute inset-[15%] rounded-[32%] border border-white/15" />
-            <div className="absolute top-[22%] left-[24%] size-3 rounded-full bg-cyan shadow-[0_0_24px_rgba(83,216,245,0.85)]" />
+            <div className="bg-cyan absolute top-[22%] left-[24%] size-3 rounded-full shadow-[0_0_24px_rgba(83,216,245,0.85)]" />
           </div>
           <div
             aria-hidden="true"
-            className="absolute top-[21%] right-[19%] size-3 rounded-full bg-violet shadow-[0_0_22px_rgba(167,139,250,0.9)]"
+            className="bg-violet absolute top-[21%] right-[19%] size-3 rounded-full shadow-[0_0_22px_rgba(167,139,250,0.9)]"
           />
           <div
             aria-hidden="true"
-            className="absolute bottom-[22%] left-[17%] size-2 rounded-full bg-cyan shadow-[0_0_18px_rgba(83,216,245,0.8)]"
+            className="bg-cyan absolute bottom-[22%] left-[17%] size-2 rounded-full shadow-[0_0_18px_rgba(83,216,245,0.8)]"
           />
         </div>
       </div>
