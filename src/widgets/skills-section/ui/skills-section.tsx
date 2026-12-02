@@ -1,7 +1,4 @@
-type SkillGroup = Readonly<{
-  title: string;
-  technologies: readonly string[];
-}>;
+import type { SkillGroup } from "@/entities/skill";
 
 type SkillsSectionProps = {
   eyebrow: string;
