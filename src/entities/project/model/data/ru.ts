@@ -54,6 +54,7 @@ export const projectsRu: Project[] = [
           "Участвовал в работе над платёжной интеграцией частично. Основную реализацию этой части выполнял коллега.",
       },
     ],
+    image: null
   },
   {
     id: "machinestore",
@@ -91,5 +92,6 @@ export const projectsRu: Project[] = [
           "Выполнял небольшие задачи и исправления на PHP, работал с существующей CMS на базе MODX Revolution.",
       },
     ],
+    image: null
   },
 ];

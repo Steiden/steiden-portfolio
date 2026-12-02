@@ -38,7 +38,7 @@ export function ContactSection({ eyebrow, title, description, name, buttonLabel,
   }, []);
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="motion-section scroll-mt-24 px-5 py-20 sm:px-8 lg:py-[120px]">
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 px-5 py-20 sm:px-8 lg:py-[120px]">
       <div className="contact-panel relative isolate mx-auto flex min-h-[440px] w-full max-w-[1200px] flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-[#10121d] px-6 py-20 text-center sm:px-12">
         <div aria-hidden="true" className="contact-glow absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_18%_20%,rgba(113,103,248,0.42),transparent_42%),radial-gradient(ellipse_at_82%_78%,rgba(83,216,245,0.22),transparent_40%),linear-gradient(135deg,#10121d_10%,#17152a_55%,#10121d)]" />
         <div aria-hidden="true" className="contact-wave contact-wave-top absolute -top-32 left-[-10%] -z-10 h-72 w-[120%] rotate-[-8deg] rounded-[50%] border border-white/10 opacity-60" />

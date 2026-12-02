@@ -19,7 +19,7 @@ export function ExperienceSection({ eyebrow, title, description, items }: Experi
         </div>
         <div className="border-border border-t">
           {items.map((item, index) => (
-            <article key={item.id} className="border-border group grid gap-5 border-b py-8 transition-colors duration-200 hover:bg-surface/35 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10 lg:py-10">
+            <article key={item.id} className="border-border group grid gap-5 border-b py-8 transition-colors duration-200 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10 lg:py-10">
               <div className="flex items-start justify-between gap-4 md:block">
                 <p className="font-mono text-xs leading-6 tracking-[0.08em] text-muted">{item.period}</p>
                 <span className="font-mono text-xs tabular-nums text-accent md:mt-4 md:block">0{index + 1}</span>
@@ -27,10 +27,10 @@ export function ExperienceSection({ eyebrow, title, description, items }: Experi
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <div>
-                    <h3 className="text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">{item.company}</h3>
+                    <h3 className="text-xl font-semibold tracking-tight text-foreground transition-colors">{item.company}</h3>
                     <p className="mt-1 text-sm font-medium text-accent">{item.role}</p>
                   </div>
-                  <ArrowUpRight size={18} className="text-muted hidden transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent md:block" aria-hidden="true" />
+                  <ArrowUpRight size={18} className="text-muted hidden transition-transform duration-200 md:block" aria-hidden="true" />
                 </div>
                 <p className="mt-4 max-w-[760px] text-sm leading-7 text-muted">{item.description}</p>
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">

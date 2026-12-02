@@ -55,8 +55,7 @@ export function HeroSection({ availability, greeting, title, description, projec
         </div>
       </div>
       <a href="#projects" className="scroll-cue absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-full px-3 py-2 text-muted transition-colors hover:text-accent focus-visible:text-accent" aria-label={scrollLabel}>
-        <span className="text-[11px] font-medium tracking-wide">{scrollLabel}</span>
-        <span className="mouse-icon" aria-hidden="true"><span /></span>
+        <span className="mouse-icon" aria-hidden="true" aria-label={scrollLabel}></span>
         <ArrowDown size={13} aria-hidden="true" className="animate-bounce" />
       </a>
     </section>
