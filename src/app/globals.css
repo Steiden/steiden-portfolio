@@ -1,39 +1,55 @@
 @import "tailwindcss";
 
-/* Tailwind dark: utilities follow the class applied by next-themes. */
+/* Tailwind dark utilities follow the class managed by next-themes. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --background: #f5f7fa;
+  --background: #f7f8fc;
+  --background-secondary: #eef0f7;
   --surface: #ffffff;
-  --foreground: #151a23;
-  --muted: #687386;
-  --border: #e2e7ef;
-  --accent: #356df3;
-  --accent-soft: #e8efff;
+  --foreground: #171927;
+  --muted: #687087;
+  --border: #e2e5ef;
+  --accent: #635beb;
+  --accent-hover: #554de0;
+  --accent-soft: #eeedff;
+  --cyan: #159fbd;
+  --violet: #8b70dc;
+  --success: #16875a;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #101318;
-  --surface: #171c24;
-  --foreground: #edf1f7;
-  --muted: #929dad;
-  --border: #29313d;
-  --accent: #6d9aff;
-  --accent-soft: #1b2b49;
+  --background: #0b0c14;
+  --background-secondary: #10121d;
+  --surface: #171a28;
+  --foreground: #f3f4fa;
+  --muted: #989bad;
+  --border: #282b3b;
+  --accent: #7167f8;
+  --accent-hover: #8178ff;
+  --accent-soft: #211e43;
+  --cyan: #53d8f5;
+  --violet: #a78bfa;
+  --success: #42d994;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-success: var(--success);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-geist-mono);
 }
 
 * {
@@ -42,19 +58,37 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 ::selection {
   background: var(--accent-soft);
   color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
