@@ -19,4 +19,4 @@ Keep the translation key structure identical in `messages/ru.json` and `messages
 
 ## Contact details
 
-Contact destinations are configured in `src/widgets/contact-section/ui/contact-section.tsx`. Update the Telegram, VK, or email URLs there if the public contact accounts change.
+Public contact destinations are centralized in `src/shared/config/contacts.ts` and reused by the Contact section and Footer. Update this file if the Telegram, VK, email, or GitHub address changes.
