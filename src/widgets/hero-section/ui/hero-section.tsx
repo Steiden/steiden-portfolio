@@ -7,12 +7,13 @@ type HeroSectionProps = {
   title: string;
   description: string;
   projectsButton: string;
+  scrollLabel: string;
   contactButton: string;
   technologiesLabel: string;
   technologies: readonly string[];
 };
 
-export function HeroSection({ availability, greeting, title, description, projectsButton, contactButton, technologiesLabel, technologies }: HeroSectionProps) {
+export function HeroSection({ availability, greeting, title, description, projectsButton, scrollLabel, contactButton, technologiesLabel, technologies }: HeroSectionProps) {
   return (
     <section id="home" className="relative isolate flex min-h-[calc(100svh-76px)] scroll-mt-24 items-center overflow-hidden px-5 py-20 sm:px-8 lg:py-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_76%_44%,rgba(113,103,248,0.12),transparent_42%)]" />
