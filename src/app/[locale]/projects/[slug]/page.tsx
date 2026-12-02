@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.technologies.map((technology) => (
                 <li
                   key={technology}
-                  className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted"
+                  className="tech-badge rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted"
                 >
                   {technology}
                 </li>
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           <div className="mt-14 space-y-12">
             {project.details?.map((section, index) => (
-              <section key={section.title} className="grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10">
+              <section key={section.title} className="motion-section grid gap-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10">
                 <p className="font-mono text-xs tabular-nums tracking-[0.14em] text-accent">
                   0{index + 1} / {detailCount.toString().padStart(2, "0")}
                 </p>
