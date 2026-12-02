@@ -1,4 +1,4 @@
-import { Github, Send, Vk } from "lucide-react";
+import { Github, Send } from "lucide-react";
 
 type SiteFooterProps = {
   copyright: string;
