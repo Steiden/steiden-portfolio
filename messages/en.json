@@ -11,7 +11,8 @@
     "toggleTheme": "Toggle color theme",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "skills": "Skills"
+    "skills": "Skills",
+    "skipToContent": "Skip to content"
   },
   "hero": {
     "availability": "Open to opportunities",
