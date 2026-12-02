@@ -14,9 +14,9 @@
   --accent: #5549d8;
   --accent-hover: #483dc2;
   --accent-soft: #eeedff;
-  --accent-button: #6258e8;
-  --accent-button-hover: #574dcc;
-  --on-accent: #ffffff;
+  --accent-button: #9a8bff;
+  --accent-button-hover: #8d80fa;
+  --on-accent: #171927;
   --cyan: #159fbd;
   --violet: #8b70dc;
   --success: #16875a;
@@ -70,6 +70,7 @@ html {
 
 body {
   min-height: 100vh;
+  isolation: isolate;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-manrope), sans-serif;
