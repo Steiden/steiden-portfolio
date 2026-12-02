@@ -91,7 +91,7 @@ button, a, summary { transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1
 /* Scroll reveal is progressive enhancement: content remains visible in older browsers. */
 @supports (animation-timeline: view()) {
   .motion-section {
-    animation: section-reveal both ease-out;
+    animation: section-reveal 1s both ease-out;
     animation-timeline: view();
     animation-range: entry 0% entry 32%;
   }
