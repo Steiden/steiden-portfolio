@@ -8,7 +8,8 @@ type HeroSectionProps = {
   description: string;
   projectsButton: string;
   contactButton: string;
-  technologies: string;
+  technologiesLabel: string;
+  technologies: readonly string[];
 };
 
 export function HeroSection({
@@ -18,6 +19,7 @@ export function HeroSection({
   description,
   projectsButton,
   contactButton,
+  technologiesLabel,
   technologies,
 }: HeroSectionProps) {
   return (
@@ -65,9 +67,21 @@ export function HeroSection({
             </Link>
           </div>
 
-          <p className="text-muted mt-8 font-mono text-xs tracking-wide sm:text-sm">
-            {technologies}
-          </p>
+          <div className="mt-8">
+            <p className="text-muted mb-3 font-mono text-[11px] tracking-[0.14em] uppercase">
+              {technologiesLabel}
+            </p>
+            <ul aria-label={technologiesLabel} className="flex flex-wrap gap-2">
+              {technologies.map((technology) => (
+                <li
+                  key={technology}
+                  className="border-border bg-surface/75 text-muted rounded-full border px-3 py-1.5 text-xs font-medium"
+                >
+                  {technology}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="relative mx-auto flex aspect-square w-full max-w-[480px] items-center justify-center">
