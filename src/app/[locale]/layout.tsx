@@ -8,6 +8,7 @@ import { SiteHeader } from "@/widgets/site-header";
 import { ScrollAmbientLight } from "@/shared/ui/scroll-ambient-light";
 import { routing } from "@/shared/config/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Locale } from "@/shared/config/i18n/routing";
 import "@/app/globals.css";
 
@@ -124,6 +125,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html lang={locale} suppressHydrationWarning>
       <body className={`${manrope.variable} ${geistMono.variable}`}>
         <Analytics />
+        <SpeedInsights />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <ScrollAmbientLight />
